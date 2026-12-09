@@ -442,8 +442,7 @@
     var priced = tr.parts.filter(function (p) { return p.price > 0; });
     var live = priced.filter(function (p) { return p.live; }).length;
     var upd = $("#pill-updated"), cnt = $("#pill-live");
-    upd.hidden = !META.updatedAt;
-    if (META.updatedAt) upd.textContent = t("builder.updated", { date: fmtDate(META.updatedAt) });
+    upd.hidden = true;
     cnt.hidden = !live;
     if (live) cnt.textContent = t("builder.liveCount", { n: live, m: priced.length });
 

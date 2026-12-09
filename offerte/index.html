@@ -7,7 +7,7 @@
   <title>Vraag een offerte aan | Universe PC</title>
   <meta name="description" content="Vertel waarvoor je de pc gebruikt en wat je wilt uitgeven. Ik reageer zo snel mogelijk per e-mail met de beschikbaarheid, de exacte totaalprijs en een geschatte levertijd.">
   <link rel="canonical" href="https://lebedb23.github.io/offerte/">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;subset=cyrillic&amp;display=swap">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../editorial.css">
   <script src="../offerte.js" defer></script>
@@ -25,6 +25,11 @@
         <a href="../over/">Over &amp; contact</a>
       </nav>
       <div class="header-actions">
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Taal van de site">
+          <button type="button" data-lang="nl" lang="nl" title="Nederlands" aria-pressed="true">NL</button>
+          <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+          <button type="button" data-lang="uk" lang="uk" title="Українська" aria-pressed="false">UA</button>
+        </div>
         <a class="btn btn-sm workshop-cta" href="../offerte/" aria-current="page">Vraag een offerte aan</a>
       </div>
     </div>
@@ -40,7 +45,6 @@
       <header class="editorial-head">
         <h1>Vraag een offerte aan</h1>
         <p class="article-intro">Vertel waarvoor je de pc gebruikt en wat je wilt uitgeven. Ik reageer zo snel mogelijk per e-mail met de beschikbaarheid, de exacte totaalprijs en een geschatte levertijd.</p>
-        <p class="updated">Bijgewerkt: <time datetime="2026-12-09">9 december 2026</time></p>
       </header>
 <p>Vóór je bestelt bevestig ik in de persoonlijke offerte welke onderdelen beschikbaar zijn, hoe je de pc ontvangt, wat verzending eventueel kost en wat je in totaal betaalt.</p>
       <p>Dit formulier maakt een e-mailconcept op je apparaat. Je rondt je aanvraag af door de e-mail zelf te versturen naar <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>. Lees hoe ik omga met je <a href="../over/#privacy">persoonsgegevens</a>.</p>
@@ -111,5 +115,6 @@
       </nav>
     </div>
   </footer>
+  <script src="../subpage-i18n.js" defer></script>
 </body>
 </html>
