@@ -2,230 +2,162 @@
 (function () {
   "use strict";
 
-  var STORE_KEY = "universe_lang";
-  var LANGS = ["nl", "en", "uk"];
-
-  var UI = {
+  const STORE_KEY = "universe_lang";
+  const UI = {
     nl: {
       skip: "Ga naar de inhoud",
-      nav: {
-        examples: "Voorbeeldbuilds",
-        guides: "Gidsen",
-        process: "Zo bouw ik",
-        builder: "Configurator",
-        about: "Over & contact",
-        quote: "Vraag een offerte aan"
-      },
-      footer: {
-        id: "Universe PC · Nederland · ",
-        about: "Over & contact",
-        affiliate: "Affiliatebeleid",
-        privacy: "Privacy"
-      },
-      ctaExamples: "Bekijk voorbeeldbuilds",
-      ctaQuote: "Vraag een offerte aan",
-      homeCrumb: "Home",
-      guidesCrumb: "Koopgidsen & advies",
-      langNote: "",
-      offerte: {
-        h1: "Vraag een offerte aan",
-        intro: "Beschrijf je gebruik, budget en eventuele voorkeuren. Je ontvangt een voorstel met onderdelen, totaalprijs en verwachte levertijd.",
-        budget: "Budget (EUR)",
-        usage: "Waarvoor gebruik je de pc?",
-        games: "Games of programma's",
-        res: "Monitor of resolutie (optioneel)",
-        notes: "Voorkeuren of opmerkingen (optioneel)",
-        name: "Naam",
-        email: "E-mailadres",
-        submit: "Stel aanvraag op",
-        copy: "Kopieer aanvraag"
-      }
+      homeLabel: "Universe PC, naar de homepage",
+      navLabel: "Hoofdnavigatie",
+      languageLabel: "Taal van de site",
+      breadcrumbLabel: "Broodkruimelpad",
+      footerLabel: "Voetnavigatie",
+      home: "Home",
+      examples: "Voorbeeldbuilds",
+      guides: "Gidsen",
+      process: "Zo bouw ik",
+      builder: "Configurator",
+      about: "Over & contact",
+      quote: "Vraag een offerte aan",
+      country: "Nederland",
+      affiliate: "Affiliatebeleid",
+      privacy: "Privacy",
     },
     en: {
       skip: "Skip to content",
-      nav: {
-        examples: "Example builds",
-        guides: "Guides",
-        process: "How I build",
-        builder: "Configurator",
-        about: "About & contact",
-        quote: "Request a quote"
-      },
-      footer: {
-        id: "Universe PC · Netherlands · ",
-        about: "About & contact",
-        affiliate: "Affiliate policy",
-        privacy: "Privacy"
-      },
-      ctaExamples: "View example builds",
-      ctaQuote: "Request a quote",
-      homeCrumb: "Home",
-      guidesCrumb: "Buying guides & advice",
-      langNote: "This guide is written in Dutch for our Netherlands workshop audience. Navigation, the PC Configurator and the quote form are available in English.",
-      offerte: {
-        h1: "Request a custom PC quote",
-        intro: "Tell me your budget, games or workload, and any preferences. You will receive a clear proposal with parts, total price, and estimated lead time.",
-        budget: "Budget (EUR)",
-        usage: "What will you use the PC for?",
-        games: "Games or applications",
-        res: "Monitor or resolution (optional)",
-        notes: "Preferences or notes (optional)",
-        name: "Name",
-        email: "Email address",
-        submit: "Prepare quote request",
-        copy: "Copy request"
-      }
+      homeLabel: "Universe PC, home page",
+      navLabel: "Main navigation",
+      languageLabel: "Site language",
+      breadcrumbLabel: "Breadcrumb",
+      footerLabel: "Footer navigation",
+      home: "Home",
+      examples: "Example builds",
+      guides: "Guides",
+      process: "How I build",
+      builder: "Configurator",
+      about: "About & contact",
+      quote: "Request a quote",
+      country: "Netherlands",
+      affiliate: "Affiliate policy",
+      privacy: "Privacy",
     },
     uk: {
       skip: "Перейти до вмісту",
-      nav: {
-        examples: "Приклади збірок",
-        guides: "Гайди",
-        process: "Як ми збираємо",
-        builder: "Конфігуратор",
-        about: "Про нас і контакти",
-        quote: "Запросити кошторис"
-      },
-      footer: {
-        id: "Universe PC · Нідерланди · ",
-        about: "Про нас і контакти",
-        affiliate: "Партнерські посилання",
-        privacy: "Конфіденційність"
-      },
-      ctaExamples: "Дивитись приклади збірок",
-      ctaQuote: "Запросити кошторис",
-      homeCrumb: "Головна",
-      guidesCrumb: "Гайди та поради",
-      langNote: "Текст цієї статті написаний нідерландською для клієнтів у Нідерландах. Навігація, конфігуратор ПК і форма заявки повністю працюють українською.",
-      offerte: {
-        h1: "Запросити кошторис ПК",
-        intro: "Опишіть задачі, бюджет і побажання. Ви отримаєте пропозицію зі складом комплектуючих, повною ціною та орієнтовним строком.",
-        budget: "Бюджет (EUR)",
-        usage: "Для чого потрібен ПК?",
-        games: "Ігри або програми",
-        res: "Монітор або роздільність (необов’язково)",
-        notes: "Побажання чи коментарі (необов’язково)",
-        name: "Ім’я",
-        email: "E-mail",
-        submit: "Сформувати заявку",
-        copy: "Скопіювати заявку"
-      }
-    }
+      homeLabel: "Universe PC, головна сторінка",
+      navLabel: "Основна навігація",
+      languageLabel: "Мова сайту",
+      breadcrumbLabel: "Навігаційний шлях",
+      footerLabel: "Навігація внизу сторінки",
+      home: "Головна",
+      examples: "Приклади збірок",
+      guides: "Гайди",
+      process: "Як я збираю ПК",
+      builder: "Конфігуратор",
+      about: "Про майстерню й контакти",
+      quote: "Запросити кошторис",
+      country: "Нідерланди",
+      affiliate: "Партнерська політика",
+      privacy: "Конфіденційність",
+    },
   };
 
-  function normLang(v) {
-    v = String(v || "").toLowerCase().slice(0, 2);
-    if (v === "ua") v = "uk";
-    return LANGS.indexOf(v) >= 0 ? v : null;
+  function normLang(value) {
+    const lang = String(value || "").toLowerCase().slice(0, 2);
+    if (lang === "ua") return "uk";
+    return Object.hasOwn(UI, lang) ? lang : null;
   }
 
   function pickLang() {
+    const queryLang = normLang(new URLSearchParams(location.search).get("lang"));
+    if (queryLang) return queryLang;
     try {
-      var q = normLang(new URLSearchParams(location.search).get("lang"));
-      if (q) return q;
-    } catch (e) { /* ignore */ }
-    try {
-      var s = normLang(localStorage.getItem(STORE_KEY));
-      if (s) return s;
-    } catch (e) { /* ignore */ }
-    return "nl";
+      return normLang(localStorage.getItem(STORE_KEY)) || "nl";
+    } catch {
+      return "nl";
+    }
+  }
+
+  function translatePageChrome(d) {
+    document.querySelector(".skip-link").textContent = d.skip;
+    document.querySelector(".wordmark").setAttribute("aria-label", d.homeLabel);
+    document.querySelector(".workshop-header .nav").setAttribute("aria-label", d.navLabel);
+    document.getElementById("lang-switch").setAttribute("aria-label", d.languageLabel);
+    document.querySelector(".breadcrumbs").setAttribute("aria-label", d.breadcrumbLabel);
+    document.querySelector(".footer-links").setAttribute("aria-label", d.footerLabel);
+    document.querySelector(".footer-id").firstChild.nodeValue = `Universe PC · ${d.country} · `;
+    document.querySelector(".header-actions .workshop-cta").textContent = d.quote;
+
+    const navLabels = {
+      "#voorbeeldbuilds": d.examples,
+      "gidsen/": d.guides,
+      "proces/": d.process,
+      "#builder": d.builder,
+      "over/": d.about,
+      "#affiliate": d.affiliate,
+      "#privacy": d.privacy,
+    };
+    document.querySelectorAll(".workshop-header .nav a, .footer-links a").forEach((link) => {
+      const match = Object.keys(navLabels).find((suffix) => link.getAttribute("href").endsWith(suffix));
+      if (match) link.textContent = navLabels[match];
+    });
+
+    document.querySelectorAll(".breadcrumbs li a").forEach((link, index) => {
+      if (index === 0) link.textContent = d.home;
+      else link.textContent = link.hash === "#voorbeeldbuilds" ? d.examples : d.guides;
+    });
   }
 
   function applyLang(lang) {
-    var d = UI[lang] || UI.nl;
     document.documentElement.lang = lang;
-    try { localStorage.setItem(STORE_KEY, lang); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(STORE_KEY, lang); } catch { /* Storage is optional. */ }
 
-    var btns = document.querySelectorAll("#lang-switch button[data-lang]");
-    btns.forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+    document.querySelectorAll("#lang-switch button[data-lang]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
     });
 
-    var skip = document.querySelector(".skip-link");
-    if (skip) skip.textContent = d.skip;
+    const pageTitle = document.querySelector(".editorial[data-title-nl], body[data-title-nl]")
+      .getAttribute(`data-title-${lang}`);
+    document.title = `${pageTitle} | Universe PC`;
+    document.querySelector('.breadcrumbs li[aria-current="page"]').textContent = pageTitle;
+    translatePageChrome(UI[lang]);
 
-    var navLinks = document.querySelectorAll("header .nav a");
-    navLinks.forEach(function (a) {
-      var href = a.getAttribute("href") || "";
-      if (href.indexOf("#voorbeeldbuilds") >= 0) a.textContent = d.nav.examples;
-      else if (href.indexOf("gidsen") >= 0) a.textContent = d.nav.guides;
-      else if (href.indexOf("proces") >= 0) a.textContent = d.nav.process;
-      else if (href.indexOf("#builder") >= 0) a.textContent = d.nav.builder;
-      else if (href.indexOf("over") >= 0) a.textContent = d.nav.about;
+    document.querySelectorAll("[data-lang-block]").forEach((block) => {
+      block.hidden = block.getAttribute("data-lang-block") !== lang;
     });
 
-    document.querySelectorAll("a.workshop-cta").forEach(function (a) {
-      if ((a.getAttribute("href") || "").indexOf("offerte") >= 0) a.textContent = d.ctaQuote;
+    // Keep fragment URLs stable while giving only the visible heading its public ID.
+    const anchors = document.querySelectorAll("[data-lang-anchor]");
+    anchors.forEach((anchor) => anchor.removeAttribute("id"));
+    anchors.forEach((anchor) => {
+      if (!anchor.closest("[hidden]")) anchor.id = anchor.dataset.langAnchor;
     });
-    document.querySelectorAll(".btn-row a.btn").forEach(function (a) {
-      var href = a.getAttribute("href") || "";
-      if (href.indexOf("#voorbeeldbuilds") >= 0) a.textContent = d.ctaExamples;
-    });
-
-    var crumbs = document.querySelectorAll(".breadcrumbs li a");
-    crumbs.forEach(function (a) {
-      var href = a.getAttribute("href") || "";
-      if (href === "../" || href === "../../") a.textContent = d.homeCrumb;
-      else if (href.indexOf("gidsen") >= 0 || href === "../" && location.pathname.indexOf("/gidsen/") >= 0) a.textContent = d.guidesCrumb;
-    });
-
-    var fLinks = document.querySelectorAll("footer .footer-links a");
-    fLinks.forEach(function (a) {
-      var href = a.getAttribute("href") || "";
-      if (href.indexOf("#affiliate") >= 0) a.textContent = d.footer.affiliate;
-      else if (href.indexOf("#privacy") >= 0) a.textContent = d.footer.privacy;
-      else if (href.indexOf("over") >= 0) a.textContent = d.footer.about;
-    });
-
-    // Offerte page form labels
-    if (location.pathname.indexOf("/offerte") >= 0) {
-      var h1 = document.querySelector(".editorial-head h1");
-      var intro = document.querySelector(".editorial-head .article-intro");
-      if (h1) h1.textContent = d.offerte.h1;
-      if (intro) intro.textContent = d.offerte.intro;
-      var map = {
-        budget: d.offerte.budget,
-        usage: d.offerte.usage,
-        games: d.offerte.games,
-        resolution: d.offerte.res,
-        notes: d.offerte.notes,
-        name: d.offerte.name,
-        email: d.offerte.email
-      };
-      Object.keys(map).forEach(function (id) {
-        var lbl = document.querySelector('label[for="' + id + '"]');
-        if (lbl) lbl.textContent = map[id];
-      });
-      var subBtn = document.querySelector('#quote-form button[type="submit"]');
-      if (subBtn) subBtn.textContent = d.offerte.submit;
-      var copyBtn = document.getElementById("copy-quote");
-      if (copyBtn) copyBtn.textContent = d.offerte.copy;
+    if (location.hash) {
+      const target = Array.from(anchors).find((anchor) => `#${anchor.id}` === location.hash);
+      if (target) target.scrollIntoView();
     }
 
-    // Subtle language note on Dutch editorial pages when EN/UA is selected
-    var existing = document.getElementById("subpage-lang-note");
-    if (existing) existing.remove();
-    if (d.langNote && location.pathname.indexOf("/offerte") < 0) {
-      var head = document.querySelector(".editorial-head");
-      if (head) {
-        var note = document.createElement("p");
-        note.id = "subpage-lang-note";
-        note.className = "callout";
-        note.style.marginTop = "12px";
-        note.style.fontSize = "0.92rem";
-        note.textContent = d.langNote;
-        head.appendChild(note);
-      }
-    }
+    document.querySelectorAll("[data-text-nl]").forEach((element) => {
+      element.textContent = element.getAttribute(`data-text-${lang}`);
+    });
+    document.querySelectorAll("[data-placeholder-nl]").forEach((element) => {
+      element.placeholder = element.getAttribute(`data-placeholder-${lang}`);
+    });
+    const activeIntro = document.querySelector(".editorial .article-intro:not([hidden] .article-intro)");
+    document.querySelector('meta[name="description"]').content = activeIntro.textContent.trim();
+    document.dispatchEvent(new Event("universe:languagechange"));
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    var lang = pickLang();
-    document.querySelectorAll("#lang-switch button[data-lang]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        applyLang(b.getAttribute("data-lang"));
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("#lang-switch button[data-lang]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const lang = button.dataset.lang;
+        const url = new URL(location.href);
+        applyLang(lang);
+        if (url.searchParams.has("lang")) {
+          url.searchParams.set("lang", lang);
+          try { history.replaceState(history.state, "", url); } catch { /* The URL may be read-only. */ }
+        }
       });
     });
-    applyLang(lang);
+    applyLang(pickLang());
   });
 })();

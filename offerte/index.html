@@ -41,65 +41,83 @@
         <li aria-current="page">Vraag een offerte aan</li>
       </ol>
     </nav>
-    <article class="editorial">
+    <article class="editorial" data-title-nl="Vraag een offerte aan" data-title-en="Request a quote" data-title-uk="Запросити кошторис">
       <header class="editorial-head">
-        <h1>Vraag een offerte aan</h1>
-        <p class="article-intro">Vertel waarvoor je de pc gebruikt en wat je wilt uitgeven. Ik reageer zo snel mogelijk per e-mail met de beschikbaarheid, de exacte totaalprijs en een geschatte levertijd.</p>
+        <h1 data-text-nl="Vraag een offerte aan" data-text-en="Request a quote" data-text-uk="Запросити кошторис">Vraag een offerte aan</h1>
+        <p class="article-intro" data-text-nl="Vertel waarvoor je de pc gebruikt en wat je wilt uitgeven. Ik reageer zo snel mogelijk per e-mail met de beschikbaarheid, de exacte totaalprijs en een geschatte levertijd." data-text-en="Tell me what you’ll use the PC for and how much you want to spend. I’ll email you as soon as possible with parts availability, the exact total and an estimated lead time." data-text-uk="Розкажіть, для чого вам потрібен ПК і скільки ви готові витратити. Я якомога швидше напишу вам електронною поштою, щоб повідомити про наявність комплектуючих, точну підсумкову ціну й орієнтовний строк виконання.">Vertel waarvoor je de pc gebruikt en wat je wilt uitgeven. Ik reageer zo snel mogelijk per e-mail met de beschikbaarheid, de exacte totaalprijs en een geschatte levertijd.</p>
       </header>
-<p>Vóór je bestelt bevestig ik in de persoonlijke offerte welke onderdelen beschikbaar zijn, hoe je de pc ontvangt, wat verzending eventueel kost en wat je in totaal betaalt.</p>
-      <p>Dit formulier maakt een e-mailconcept op je apparaat. Je rondt je aanvraag af door de e-mail zelf te versturen naar <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>. Lees hoe ik omga met je <a href="../over/#privacy">persoonsgegevens</a>.</p>
+      <div data-lang-block="nl" lang="nl">
+        <p>Vóór je bestelt bevestig ik in de persoonlijke offerte welke onderdelen beschikbaar zijn, hoe je de pc ontvangt, wat verzending eventueel kost en wat je in totaal betaalt.</p>
+        <p>Dit formulier maakt een e-mailconcept op je apparaat. Je rondt je aanvraag af door de e-mail zelf te versturen naar <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>. Lees hoe ik omga met je <a href="../over/#privacy">persoonsgegevens</a>.</p>
+      </div>
+      <div data-lang-block="en" lang="en" hidden>
+        <p>Before you order, I’ll confirm in your personalised quote which parts are available, how you’ll receive the PC, any shipping charges and the total you’ll pay.</p>
+        <p>This form creates an email draft on your device. To complete your request, send the draft to <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>. Read how I handle your <a href="../over/#privacy">personal data</a>.</p>
+      </div>
+      <div data-lang-block="uk" lang="uk" hidden>
+        <p>Перед замовленням я підтверджу в індивідуальному кошторисі, які комплектуючі є в наявності, як ви отримаєте ПК, скільки за потреби коштуватиме доставка та яку суму ви сплатите.</p>
+        <p>Ця форма створює чернетку листа на вашому пристрої. Щоб завершити подання заявки, надішліть чернетку на <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>. Дізнайтеся, як я обробляю ваші <a href="../over/#privacy">персональні дані</a>.</p>
+      </div>
       <noscript><p class="callout">Mail je naam, budget, gebruik en eventuele wensen rechtstreeks naar <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>.</p></noscript>
       <form class="card pad form quote-form" id="quote-form" hidden>
         <div class="field">
-          <label for="budget">Budget (€)</label>
+          <label for="budget" data-text-nl="Budget (€)" data-text-en="Budget (€)" data-text-uk="Бюджет (€)">Budget (€)</label>
           <input id="budget" name="budget" type="number" inputmode="numeric" min="1" step="1" required>
         </div>
         <div class="field">
-          <label for="usage">Gebruik</label>
+          <label for="usage" data-text-nl="Gebruik" data-text-en="What will you use the PC for?" data-text-uk="Для чого вам потрібен ПК?">Gebruik</label>
           <select id="usage" name="usage" required>
-            <option value="">Kies het voornaamste gebruik</option>
-            <option value="gaming-1080p">Gaming 1080p</option>
-            <option value="gaming-1440p">Gaming 1440p</option>
-            <option value="werk-studie">Werk &amp; studie</option>
-            <option value="upgrade-reparatie">Upgrade &amp; reparatie</option>
+            <option value="" data-text-nl="Kies het voornaamste gebruik" data-text-en="Choose the main use" data-text-uk="Виберіть основне призначення">Kies het voornaamste gebruik</option>
+            <option value="gaming-1080p" data-text-nl="Gaming 1080p" data-text-en="1080p gaming" data-text-uk="Ігри у 1080p">Gaming 1080p</option>
+            <option value="gaming-1440p" data-text-nl="Gaming 1440p" data-text-en="1440p gaming" data-text-uk="Ігри у 1440p">Gaming 1440p</option>
+            <option value="werk-studie" data-text-nl="Werk &amp; studie" data-text-en="Work &amp; study" data-text-uk="Робота й навчання">Werk &amp; studie</option>
+            <option value="upgrade-reparatie" data-text-nl="Upgrade &amp; reparatie" data-text-en="Upgrades &amp; repairs" data-text-uk="Оновлення й ремонт">Upgrade &amp; reparatie</option>
           </select>
         </div>
         <div class="field wide" id="build-field" hidden>
-          <label for="build">Voorbeeldbuild</label>
+          <label for="build" data-text-nl="Voorbeeldbuild" data-text-en="Example build" data-text-uk="Приклад збірки">Voorbeeldbuild</label>
           <input id="build" name="build" type="text" readonly>
         </div>
         <div class="field">
-          <label for="software">Games of programma’s</label>
-          <input id="software" name="software" type="text" maxlength="160" placeholder="Bijv. Valorant, Lightroom" required>
+          <label for="software" data-text-nl="Games of programma’s" data-text-en="Games or applications" data-text-uk="Ігри або програми">Games of programma’s</label>
+          <input id="software" name="software" type="text" maxlength="160" placeholder="Bijv. Valorant, Lightroom" data-placeholder-nl="Bijv. Valorant, Lightroom" data-placeholder-en="e.g. Valorant, Lightroom" data-placeholder-uk="Наприклад, Valorant, Lightroom" required>
         </div>
         <div class="field">
-          <label for="monitor">Monitor of resolutie (optioneel)</label>
-          <input id="monitor" name="monitor" type="text" maxlength="100" placeholder="Bijv. 1440p, 144 Hz">
+          <label for="monitor" data-text-nl="Monitor of resolutie (optioneel)" data-text-en="Monitor or resolution (optional)" data-text-uk="Монітор або роздільність (необов’язково)">Monitor of resolutie (optioneel)</label>
+          <input id="monitor" name="monitor" type="text" maxlength="100" placeholder="Bijv. 1440p, 144 Hz" data-placeholder-nl="Bijv. 1440p, 144 Hz" data-placeholder-en="e.g. 1440p, 144 Hz" data-placeholder-uk="Наприклад, 1440p, 144 Гц">
         </div>
         <div class="field wide">
-          <label for="preferences">Voorkeuren of opmerkingen (optioneel)</label>
-          <textarea id="preferences" name="preferences" rows="4" maxlength="600" placeholder="Bijv. een stille behuizing, ophalen op afspraak of onderdelen die je wilt hergebruiken"></textarea>
+          <label for="preferences" data-text-nl="Voorkeuren of opmerkingen (optioneel)" data-text-en="Preferences or notes (optional)" data-text-uk="Побажання чи коментарі (необов’язково)">Voorkeuren of opmerkingen (optioneel)</label>
+          <textarea id="preferences" name="preferences" rows="4" maxlength="600" placeholder="Bijv. een stille behuizing, ophalen op afspraak of onderdelen die je wilt hergebruiken" data-placeholder-nl="Bijv. een stille behuizing, ophalen op afspraak of onderdelen die je wilt hergebruiken" data-placeholder-en="e.g. a quiet case, pickup by appointment or parts you’d like to reuse" data-placeholder-uk="Наприклад, тихий корпус, самовивіз за домовленістю або комплектуючі, які хочете використати повторно"></textarea>
         </div>
         <div class="field">
-          <label for="name">Naam</label>
+          <label for="name" data-text-nl="Naam" data-text-en="Name" data-text-uk="Ім’я">Naam</label>
           <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
         </div>
         <div class="field">
-          <label for="email">E-mailadres</label>
+          <label for="email" data-text-nl="E-mailadres" data-text-en="Email address" data-text-uk="Електронна адреса">E-mailadres</label>
           <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
         </div>
         <div class="form-actions wide">
-          <button type="submit" class="btn workshop-cta">Maak e-mailconcept</button>
+          <button type="submit" class="btn workshop-cta" data-text-nl="Maak e-mailconcept" data-text-en="Create email draft" data-text-uk="Створити чернетку листа">Maak e-mailconcept</button>
         </div>
       </form>
       <section class="card pad quote-summary" id="quote-summary" aria-labelledby="summary-title" hidden>
-        <h2 id="summary-title" tabindex="-1">Je aanvraag staat klaar om te versturen</h2>
-        <p>Deze statische site maakt alleen een concept. Verstuur het in je e-mailprogramma of kopieer de aanvraag en plak die in een bericht aan <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>. Daarna reageer ik zo snel mogelijk met beschikbaarheid, de exacte totaalprijs en verwachte levertijd.</p>
-        <label for="summary-text">Tekst van je aanvraag</label>
+        <h2 id="summary-title" tabindex="-1" data-text-nl="Je aanvraag staat klaar om te versturen" data-text-en="Your request is ready to send" data-text-uk="Ваша заявка готова до надсилання">Je aanvraag staat klaar om te versturen</h2>
+        <div data-lang-block="nl" lang="nl">
+          <p>Deze statische site maakt alleen een concept. Verstuur het in je e-mailprogramma of kopieer de aanvraag en plak die in een bericht aan <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>. Daarna reageer ik zo snel mogelijk met beschikbaarheid, de exacte totaalprijs en verwachte levertijd.</p>
+        </div>
+        <div data-lang-block="en" lang="en" hidden>
+          <p>This site creates an email draft. Send it from your email app, or copy the request into a message to <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>. I’ll reply as soon as possible with availability, the exact total and an estimated lead time.</p>
+        </div>
+        <div data-lang-block="uk" lang="uk" hidden>
+          <p>Сайт створює чернетку листа. Надішліть її зі своєї поштової програми або скопіюйте заявку в повідомлення на адресу <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>. Я якомога швидше повідомлю про наявність, точну підсумкову ціну й орієнтовний строк виконання.</p>
+        </div>
+        <label for="summary-text" data-text-nl="Tekst van je aanvraag" data-text-en="Request text" data-text-uk="Текст заявки">Tekst van je aanvraag</label>
         <textarea id="summary-text" readonly rows="10"></textarea>
         <div class="btn-row">
-          <button class="btn workshop-cta" id="copy-quote" type="button">Kopieer aanvraag</button>
-          <a class="btn" id="open-email" href="mailto:lebkoding2@gmail.com">Open e-mailconcept</a>
+          <button class="btn workshop-cta" id="copy-quote" type="button" data-text-nl="Kopieer aanvraag" data-text-en="Copy request" data-text-uk="Скопіювати заявку">Kopieer aanvraag</button>
+          <a class="btn" id="open-email" href="mailto:lebkoding2@gmail.com" data-text-nl="Open e-mailconcept" data-text-en="Open email draft" data-text-uk="Відкрити чернетку листа">Open e-mailconcept</a>
         </div>
         <p id="quote-status" role="status"></p>
       </section>

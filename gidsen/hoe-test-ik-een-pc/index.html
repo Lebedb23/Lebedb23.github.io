@@ -41,40 +41,114 @@
         <li aria-current="page">Hoe test ik een pc vóór oplevering? Werkwijze en aandachtspunten</li>
       </ol>
     </nav>
-    <article class="editorial">
-      <header class="editorial-head">
-        <h1>Hoe test ik een pc vóór oplevering? Werkwijze en aandachtspunten</h1>
-        <p class="article-intro">Ik controleer eerst de montage en test daarna met gerichte belasting. Zo is bij een fout duidelijker waar ik moet zoeken.</p>
-      </header>
-<h2>Begin met de basis en leg vast wat je test</h2>
-      <p>Voor het aanzetten controleer ik de afstandsbusjes, voedingsstekkers, ventilatoren en aansluiting van het frontpaneel. Bij de eerste start kijk ik in de BIOS naar het processormodel, de herkende geheugencapaciteit en de opslag. Ik controleer ook of ventilatoren met een logisch toerental beginnen. Een eerste start op standaardinstellingen geeft een referentie. Als de specificaties van het geheugen aanleiding geven om EXPO te proberen, voer ik opnieuw controles uit na het instellen van dat profiel. Geheugenstabiliteit hangt af van de combinatie van bord, processor, modules en instellingen.</p>
-      <h2>Welke belasting gebruik je waarvoor?</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Testsoort en controlepunten">
-      <table class="spec-table">
-        <caption>Testsoort en controlepunten</caption>
-        <thead>
-          <tr><th scope="col">Test</th><th scope="col">Waar let ik op?</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">OCCT CPU en geheugen</th><td>Foutmeldingen, gedrag bij belasting en temperaturen.</td></tr>
-          <tr><th scope="row">MemTest86</th><td>Geheugenfouten buiten het normale besturingssysteem.</td></tr>
-          <tr><th scope="row">FurMark of OCCT GPU</th><td>Beeldfouten, uitval, ventilatoren en temperatuurgedrag.</td></tr>
-          <tr><th scope="row">Prime95 waar passend</th><td>Bij zware CPU-belasting ook kloksnelheid en warmte volgen.</td></tr>
-          <tr><th scope="row">Game of werktaak</th><td>Praktische controle op haperingen, geluid en stabiliteit.</td></tr>
-        </tbody>
-      </table>
-    </div>
-      <p>De precieze test hangt af van de pc. Een systeem zonder losse videokaart vraagt een andere controle dan een gaming-pc. Een kunstmatig zware GPU-test kan veel warmte veroorzaken, ook als je in je eigen games lagere temperaturen ziet. Ik kijk of een temperatuur na verloop van tijd stabiliseert, welk toerental daarbij hoort en of de component zijn snelheid terugneemt. De grenzen en temperatuursensoren verschillen per model. De gemelde hotspot op een videokaart is bijvoorbeeld een andere waarde dan de gemiddelde GPU-temperatuur.</p>
-      <h2>Van symptoom naar oorzaak</h2>
-      <p>Een geheugenfout is aanleiding om verder te testen. Eerst probeer ik bekende standaardinstellingen. Daarna kan ik modules apart testen en nagaan of de aanbevolen slots en firmwareversie zijn gebruikt. Verschijnt er pas een fout na het inschakelen van een profiel, dan geeft dat een richting voor de diagnose. Bij plotselinge uitval controleer ik onder meer de bekabeling en herhaal ik de belasting stapsgewijs. Zo is duidelijker welke wijziging effect heeft. Na een correctie herhaal ik de test die eerder een fout liet zien.</p>
-      <h2>Controleer wat je dagelijks gebruikt</h2>
-      <p>Een pc kan een belastingtest doorstaan en toch last hebben van een slecht aangesloten USB-poort. Daarom controleer ik waar van toepassing de afgesproken beeldpoorten, het netwerk, audio, slaapstand en opnieuw opstarten. Voor geluid luister ik op een bruikbare afstand naar storende tonen, trillingen en snel wisselende toerentallen. Met een geleidelijke ventilatorcurve kun je vaak het wisselende geluid verminderen. Na aanpassing controleer ik opnieuw de temperaturen bij langdurige belasting.</p>
-      <p>Bij oplevering is het handig om te weten welke instellingen actief zijn en welke controles zijn uitgevoerd. Een geslaagde test zegt iets over het gedrag tijdens die test. Latere software, stof en omgevingstemperatuur kunnen dat gedrag veranderen. Als je problemen merkt, helpen de gebruikte game of app, het moment waarop het gebeurde en eventuele foutmeldingen bij de diagnose. Noteer ook of het probleem begon na een aanpassing, bijvoorbeeld na het aansluiten van een nieuw scherm.</p>
-
-      <p>Bronnen · <a href="https://www.ocbase.com/support/stability-testing-configuration-cpu-memory">OCCT CPU- en geheugentest</a> · <a href="https://www.memtest86.com/tech_individual-test-descr.html">MemTest86 testpatronen</a> · <a href="https://www.mersenne.org/download/">Prime95</a> · <a href="https://geeks3d.com/furmark/">FurMark</a></p>
-      <div class="btn-row">
-        <a class="btn workshop-cta" href="../../offerte/">Vraag een offerte aan</a>
-        <a class="btn" href="../../proces/">Bekijk het bouw- en testproces</a>
+    <article class="editorial" data-title-nl="Hoe test ik een pc vóór oplevering? Werkwijze en aandachtspunten" data-title-en="How I test a PC before handover: process and checks" data-title-uk="Як я тестую ПК перед передачею: процес і перевірки">
+      <div data-lang-block="nl" lang="nl">
+        <header class="editorial-head">
+          <h1>Hoe test ik een pc vóór oplevering? Werkwijze en aandachtspunten</h1>
+          <p class="article-intro">Ik controleer eerst de montage en test daarna met gerichte belasting. Zo is bij een fout duidelijker waar ik moet zoeken.</p>
+        </header>
+        <h2>Begin met de basis en leg vast wat je test</h2>
+        <p>Voor het aanzetten controleer ik de afstandsbusjes, voedingsstekkers, ventilatoren en aansluiting van het frontpaneel. Bij de eerste start kijk ik in de BIOS naar het processormodel, de herkende geheugencapaciteit en de opslag. Ik controleer ook of ventilatoren met een logisch toerental beginnen. Een eerste start op standaardinstellingen geeft een referentie. Als de specificaties van het geheugen aanleiding geven om EXPO te proberen, voer ik opnieuw controles uit na het instellen van dat profiel. Geheugenstabiliteit hangt af van de combinatie van bord, processor, modules en instellingen.</p>
+        <h2>Welke belasting gebruik je waarvoor?</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Testsoort en controlepunten">
+          <table class="spec-table">
+            <caption>Testsoort en controlepunten</caption>
+            <thead>
+              <tr><th scope="col">Test</th><th scope="col">Waar let ik op?</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">OCCT CPU en geheugen</th><td>Foutmeldingen, gedrag bij belasting en temperaturen.</td></tr>
+              <tr><th scope="row">MemTest86</th><td>Geheugenfouten buiten het normale besturingssysteem.</td></tr>
+              <tr><th scope="row">FurMark of OCCT GPU</th><td>Beeldfouten, uitval, ventilatoren en temperatuurgedrag.</td></tr>
+              <tr><th scope="row">Prime95 waar passend</th><td>Bij zware CPU-belasting ook kloksnelheid en warmte volgen.</td></tr>
+              <tr><th scope="row">Game of werktaak</th><td>Praktische controle op haperingen, geluid en stabiliteit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>De precieze test hangt af van de pc. Een systeem zonder losse videokaart vraagt een andere controle dan een gaming-pc. Een kunstmatig zware GPU-test kan veel warmte veroorzaken, ook als je in je eigen games lagere temperaturen ziet. Ik kijk of een temperatuur na verloop van tijd stabiliseert, welk toerental daarbij hoort en of de component zijn snelheid terugneemt. De grenzen en temperatuursensoren verschillen per model. De gemelde hotspot op een videokaart is bijvoorbeeld een andere waarde dan de gemiddelde GPU-temperatuur.</p>
+        <h2>Van symptoom naar oorzaak</h2>
+        <p>Een geheugenfout is aanleiding om verder te testen. Eerst probeer ik bekende standaardinstellingen. Daarna kan ik modules apart testen en nagaan of de aanbevolen slots en firmwareversie zijn gebruikt. Verschijnt er pas een fout na het inschakelen van een profiel, dan geeft dat een richting voor de diagnose. Bij plotselinge uitval controleer ik onder meer de bekabeling en herhaal ik de belasting stapsgewijs. Zo is duidelijker welke wijziging effect heeft. Na een correctie herhaal ik de test die eerder een fout liet zien.</p>
+        <h2>Controleer wat je dagelijks gebruikt</h2>
+        <p>Een pc kan een belastingtest doorstaan en toch last hebben van een slecht aangesloten USB-poort. Daarom controleer ik waar van toepassing de afgesproken beeldpoorten, het netwerk, audio, slaapstand en opnieuw opstarten. Voor geluid luister ik op een bruikbare afstand naar storende tonen, trillingen en snel wisselende toerentallen. Met een geleidelijke ventilatorcurve kun je vaak het wisselende geluid verminderen. Na aanpassing controleer ik opnieuw de temperaturen bij langdurige belasting.</p>
+        <p>Bij oplevering is het handig om te weten welke instellingen actief zijn en welke controles zijn uitgevoerd. Een geslaagde test zegt iets over het gedrag tijdens die test. Latere software, stof en omgevingstemperatuur kunnen dat gedrag veranderen. Als je problemen merkt, helpen de gebruikte game of app, het moment waarop het gebeurde en eventuele foutmeldingen bij de diagnose. Noteer ook of het probleem begon na een aanpassing, bijvoorbeeld na het aansluiten van een nieuw scherm.</p>
+        
+        <p>Bronnen · <a href="https://www.ocbase.com/support/stability-testing-configuration-cpu-memory">OCCT CPU- en geheugentest</a> · <a href="https://www.memtest86.com/tech_individual-test-descr.html">MemTest86 testpatronen</a> · <a href="https://www.mersenne.org/download/">Prime95</a> · <a href="https://geeks3d.com/furmark/">FurMark</a></p>
+        <div class="btn-row">
+          <a class="btn workshop-cta" href="../../offerte/">Vraag een offerte aan</a>
+          <a class="btn" href="../../proces/">Bekijk het bouw- en testproces</a>
+        </div>
+      </div>
+      <div data-lang-block="en" lang="en" hidden>
+        <header class="editorial-head">
+          <h1>How I test a PC before handover: process and checks</h1>
+          <p class="article-intro">I check the assembly first, then run targeted stress tests. If an error appears, that makes it easier to narrow down the cause.</p>
+        </header>
+        <h2>Start with the basics and record what you test</h2>
+        <p>Before powering on, I check the standoffs, power connectors, fans and front-panel wiring. On the first boot I check the CPU model, detected memory capacity and storage in the BIOS. I also make sure the fans start at a sensible speed. A first boot with default settings gives me a baseline. If the memory specifications make EXPO worth trying, I repeat the checks after enabling the profile. Memory stability depends on the combination of motherboard, processor, modules and settings.</p>
+        <h2>Which workload suits each test?</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Test types and what to check">
+          <table class="spec-table">
+            <caption>Test types and what to check</caption>
+            <thead>
+              <tr><th scope="col">Test</th><th scope="col">What do I check?</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">OCCT CPU and memory</th><td>Errors, behaviour under load and temperatures.</td></tr>
+              <tr><th scope="row">MemTest86</th><td>Memory errors outside the normal operating system.</td></tr>
+              <tr><th scope="row">FurMark or OCCT GPU</th><td>Visual artefacts, crashes, fan behaviour and temperature trends.</td></tr>
+              <tr><th scope="row">Prime95 where appropriate</th><td>Monitor clock speeds and heat under heavy CPU load as well.</td></tr>
+              <tr><th scope="row">Game or work task</th><td>A practical check for stuttering, noise and stability.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The exact test depends on the PC. A system without a dedicated graphics card calls for different checks from a gaming PC. A synthetic GPU stress test can generate considerable heat, even when your own games run cooler. I check whether temperatures level off, what fan speed is needed and whether the component throttles. Limits and sensors vary by model. A graphics card’s reported hotspot, for example, is a different reading from its average GPU temperature.</p>
+        <h2>From symptom to cause</h2>
+        <p>A memory error calls for further testing. I start with known default settings. I can then test modules individually and verify that the recommended slots and firmware version are in use. If an error appears only after enabling a profile, that helps narrow down the cause. For sudden shutdowns, I check the wiring among other things and repeat the load in stages. That makes it easier to see which change has an effect. After a fix, I rerun the test that showed the error.</p>
+        <h2>Check what you use every day</h2>
+        <p>A PC can pass a stress test and still have a poorly connected USB port. Where applicable, I check the agreed display outputs, networking, audio, sleep and restart. I listen at a realistic distance for intrusive tones, vibration and rapid changes in fan speed. A gradual fan curve can often reduce those fluctuations. After adjusting it, I recheck temperatures under sustained load.</p>
+        <p>At handover it helps to know which settings are active and which checks have been run. A passed test shows how the PC behaved during that test. Later software changes, dust and ambient temperature can change that behaviour. If you notice a problem, include the game or app you were using, when it happened and any error messages. Note whether it started after a change, such as connecting a new display.</p>
+        
+        <p>Sources · <a href="https://www.ocbase.com/support/stability-testing-configuration-cpu-memory">OCCT CPU and memory testing</a> · <a href="https://www.memtest86.com/tech_individual-test-descr.html">MemTest86 test patterns</a> · <a href="https://www.mersenne.org/download/">Prime95</a> · <a href="https://geeks3d.com/furmark/">FurMark</a></p>
+        <div class="btn-row">
+          <a class="btn workshop-cta" href="../../offerte/">Request a quote</a>
+          <a class="btn" href="../../proces/">See the build and testing process</a>
+        </div>
+      </div>
+      <div data-lang-block="uk" lang="uk" hidden>
+        <header class="editorial-head">
+          <h1>Як я тестую ПК перед передачею: процес і перевірки</h1>
+          <p class="article-intro">Спочатку я перевіряю складання, а потім проводжу цільові тести під навантаженням. Якщо виникає помилка, так легше визначити її причину.</p>
+        </header>
+        <h2>Почніть із базових перевірок і фіксуйте, що тестуєте</h2>
+        <p>Перед увімкненням я перевіряю монтажні стійки, роз’єми живлення, вентилятори й підключення передньої панелі. Під час першого запуску перевіряю в BIOS модель процесора, розпізнаний обсяг пам’яті й накопичувачі. Також дивлюся, чи вентилятори запускаються на прийнятних обертах. Перший запуск зі стандартними налаштуваннями дає базу для порівняння. Якщо характеристики пам’яті дають змогу спробувати EXPO, я повторюю перевірки після ввімкнення профілю. Стабільність пам’яті залежить від поєднання плати, процесора, модулів і налаштувань.</p>
+        <h2>Яке навантаження підходить для кожної перевірки?</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Види тестів і що перевіряти">
+          <table class="spec-table">
+            <caption>Види тестів і що перевіряти</caption>
+            <thead>
+              <tr><th scope="col">Тест</th><th scope="col">На що я звертаю увагу?</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">OCCT для процесора й пам’яті</th><td>Помилки, поведінка під навантаженням і температури.</td></tr>
+              <tr><th scope="row">MemTest86</th><td>Помилки пам’яті поза основною операційною системою.</td></tr>
+              <tr><th scope="row">FurMark або OCCT для відеокарти</th><td>Артефакти зображення, збої, робота вентиляторів і зміни температури.</td></tr>
+              <tr><th scope="row">Prime95 за потреби</th><td>За великого навантаження на процесор також перевіряю тактову частоту й нагрів.</td></tr>
+              <tr><th scope="row">Гра або робоче завдання</th><td>Практична перевірка на ривки, шум і нестабільність.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Конкретний тест залежить від ПК. Система без дискретної відеокарти потребує інших перевірок, ніж ігровий комп’ютер. Синтетичний стрес-тест відеокарти може спричинити значний нагрів, навіть якщо у ваших іграх температури нижчі. Я перевіряю, чи стабілізується температура, на яких обертах працюють вентилятори та чи знижує компонент частоту. Межі температур і датчики залежать від моделі. Наприклад, температура найгарячішої точки відеокарти відрізняється від середньої температури графічного процесора.</p>
+        <h2>Від симптому до причини</h2>
+        <p>Помилка пам’яті потребує додаткового тестування. Спочатку я повертаюся до відомих стандартних налаштувань. Потім можу перевірити модулі окремо й переконатися, що використано рекомендовані слоти та версію прошивки. Якщо помилка з’являється лише після ввімкнення профілю, це звужує пошук причини. У разі раптового вимкнення я, зокрема, перевіряю кабелі й поетапно повторюю навантаження. Так легше зрозуміти, яка зміна вплинула на результат. Після виправлення повторюю тест, який раніше виявив помилку.</p>
+        <h2>Перевірте те, чим користуєтеся щодня</h2>
+        <p>ПК може пройти стрес-тест і все одно мати погано підключений порт USB. Тому за потреби я перевіряю погоджені відеовиходи, мережу, звук, сон і перезапуск. Зі звичної для роботи відстані прислухаюся до сторонніх тонів, вібрацій і різких змін обертів вентиляторів. Плавна крива обертів часто зменшує такі перепади шуму. Після налаштування знову перевіряю температури під тривалим навантаженням.</p>
+        <p>Під час передачі ПК корисно знати, які налаштування діють і які перевірки проведено. Успішний тест показує, як комп’ютер поводився під час цієї перевірки. Згодом на його роботу можуть вплинути зміни в програмах, пил і температура в кімнаті. Якщо помітите проблему, повідомте, яку гру чи програму використовували, коли це сталося та які помилки з’явилися. Уточніть, чи проблема почалася після певної зміни, наприклад підключення нового монітора.</p>
+        
+        <p>Джерела · <a href="https://www.ocbase.com/support/stability-testing-configuration-cpu-memory">Тестування процесора й пам’яті в OCCT</a> · <a href="https://www.memtest86.com/tech_individual-test-descr.html">Тестові шаблони MemTest86</a> · <a href="https://www.mersenne.org/download/">Prime95</a> · <a href="https://geeks3d.com/furmark/">FurMark</a></p>
+        <div class="btn-row">
+          <a class="btn workshop-cta" href="../../offerte/">Запросити кошторис</a>
+          <a class="btn" href="../../proces/">Переглянути процес складання й тестування</a>
+        </div>
       </div>
     </article>
   </main>
