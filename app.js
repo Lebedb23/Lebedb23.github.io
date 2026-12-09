@@ -1,4 +1,4 @@
-/* Universe — site behaviour. No dependencies. */
+/* Universe v2 — site behaviour. No dependencies. */
 (function () {
   "use strict";
 
@@ -6,15 +6,25 @@
   var LANG = "uk";
   var dict = I18N[LANG] || I18N.uk || {};
 
+  var EMAIL = "lebkoding2@gmail.com";
+  var VIEWS = ["home", "builder", "services", "contact"];
+  var TYPES = ["gaming", "workstation", "office", "mini"];
+  var BUCKETS = ["gpu", "cpu", "memory_storage", "platform"];
+  var SCORE_KEYS = ["gaming1080", "gaming1440", "work", "quiet"];
+  var CIRC = 100; // donut circumference in stroke units (r = 100 / 2π)
+
   /* ---------- helpers ---------- */
-  function t(path) {
-    var o = dict;
-    var parts = path.split(".");
+  function t(path, vars) {
+    var o = dict, parts = path.split(".");
     for (var i = 0; i < parts.length; i++) {
       if (o == null) return path;
       o = o[parts[i]];
     }
-    return o == null ? path : o;
+    if (o == null) return path;
+    if (vars && typeof o === "string") {
+      o = o.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
+    }
+    return o;
   }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -29,10 +39,18 @@
     for (var k in attrs) n.setAttribute(k, attrs[k]);
     return n;
   }
-  function eur(n) { return "€" + Math.round(n).toLocaleString("uk-UA"); }
+  function eur(n) {
+    return "€" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function num(v) { v = Number(v); return isFinite(v) ? v : 0; }
   function safeUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u) ? u : ""; }
   function search(q) { return "https://tweakers.net/pricewatch/zoeken/?keyword=" + encodeURIComponent(q); }
+  function fmtDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+    return m ? m[3] + "." + m[2] + "." + m[1] : String(s || "");
+  }
+  function reflow(node) { return node.getBoundingClientRect(); }
 
   /* ---------- static i18n ---------- */
   function applyI18n() {
@@ -44,204 +62,233 @@
     $$("[data-i18n-attr]").forEach(function (n) {
       n.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
         var i = pair.indexOf(":");
-        n.setAttribute(pair.slice(0, i).trim(), t(pair.slice(i + 1).trim()));
+        if (i > 0) n.setAttribute(pair.slice(0, i).trim(), t(pair.slice(i + 1).trim()));
       });
     });
   }
 
-  /* ---------- fallback dataset (used on file:// or when fetch fails) ---------- */
-  function P(category, name, price, q) {
-    return { category: category, name: name, price: price, live: false, url: search(q || name) };
+  /* ---------- allocation helper (shared by fallback + normaliser) ---------- */
+  var BUCKET_OF = { gpu: "gpu", cpu: "cpu", ram: "memory_storage", ssd: "memory_storage" };
+  function deriveAllocation(parts) {
+    var eurs = { gpu: 0, cpu: 0, memory_storage: 0, platform: 0 }, total = 0;
+    parts.forEach(function (p) {
+      eurs[BUCKET_OF[p.slot] || "platform"] += p.estEur;
+      total += p.estEur;
+    });
+    var raw = BUCKETS.map(function (k) { return total ? (eurs[k] / total) * 100 : 0; });
+    var pcts = raw.map(Math.floor);
+    var rest = total ? 100 - pcts.reduce(function (a, b) { return a + b; }, 0) : 0;
+    raw.map(function (v, i) { return { i: i, f: v - pcts[i] }; })
+      .sort(function (a, b) { return b.f - a.f; })
+      .slice(0, rest).forEach(function (x) { pcts[x.i]++; });
+    return BUCKETS.map(function (k, i) { return { key: k, pct: pcts[i], eur: eurs[k] }; });
   }
-  function tier(budget, scores, parts) { return { budget: budget, scores: scores, parts: parts }; }
-  function S(a, b, c, d) { return { g1080: a, g1440: b, creative: c, office: d }; }
+
+  /* ---------- inline fallback dataset (same schema as data/builds.json) ----------
+     Used on file:// or when fetch fails. Prices are market references, never "live". */
+  function fp(slot, name, eurVal, shop) {
+    return { slot: slot, partKey: null, name: name, estEur: eurVal, shop: shop || "Tweakers Pricewatch", url: search(name), priceSource: "market_ref" };
+  }
+  function fs(a, b, c, d) { return { gaming1080: a, gaming1440: b, work: c, quiet: d }; }
+  function ft(budget, label, summary, scores, parts) {
+    return { budget: budget, label: label, summary: summary, scores: scores, parts: parts, allocation: deriveAllocation(parts) };
+  }
+  var UNI_PSU = "Corsair CX550 + Montech AIR 903 Base";
+  var UNI_PSU2 = "Corsair RM750e + Montech AIR 903 Base + Arctic Freezer 36";
+  var UNI_PSU3 = "Corsair RM850e + Montech AIR 903 Base + Thermalright Phantom Spirit 120 SE";
+  var DDR4_32 = "G.Skill Aegis DDR4-3200 32 GB (2×16 GB)";
+  var DDR4_16 = "G.Skill Aegis DDR4-3200 16 GB (2×8 GB)";
+  var NV3 = "Kingston NV3 1 TB NVMe";
+  var IGPU = "Intel UHD Graphics 730 (у комплекті з CPU)";
 
   var FALLBACK = {
-    gaming: { min: 700, max: 3000, tiers: [
-      tier(800, S(70, 38, 40, 78), [
-        P("cpu", "AMD Ryzen 5 5600", 110), P("gpu", "Radeon RX 7600 8GB", 260),
-        P("ram", "16 GB DDR4-3200 (2×8)", 40), P("ssd", "SSD 1 TB NVMe", 65),
-        P("motherboard", "B550 (AM4), ATX", 95), P("psu", "550 W 80+ Bronze", 50),
-        P("case", "ATX-корпус з вентиляцією", 55), P("cooler", "Башневий кулер 120 мм", 25)]),
-      tier(1200, S(90, 62, 55, 85), [
-        P("cpu", "AMD Ryzen 5 7600", 200), P("gpu", "GeForce RTX 5060 Ti 16GB", 460),
-        P("ram", "32 GB DDR5-6000 (2×16)", 100), P("ssd", "SSD 1 TB NVMe Gen4", 70),
-        P("motherboard", "B650 (AM5), ATX", 140), P("psu", "650 W 80+ Gold", 70),
-        P("case", "ATX-корпус з вентиляцією", 70), P("cooler", "Башневий кулер 120 мм", 35)]),
-      tier(1800, S(98, 85, 68, 92), [
-        P("cpu", "AMD Ryzen 7 7800X3D", 380), P("gpu", "GeForce RTX 5070 Ti 16GB", 800),
-        P("ram", "32 GB DDR5-6000 (2×16)", 105), P("ssd", "SSD 2 TB NVMe Gen4", 110),
-        P("motherboard", "B650 (AM5), ATX", 150), P("psu", "750 W 80+ Gold", 90),
-        P("case", "ATX-корпус з вентиляцією", 90), P("cooler", "Двобаштовий кулер", 40)]),
-      tier(2800, S(100, 97, 82, 97), [
-        P("cpu", "AMD Ryzen 7 9800X3D", 480), P("gpu", "GeForce RTX 5080 16GB", 1150),
-        P("ram", "64 GB DDR5-6000 (2×32)", 220), P("ssd", "SSD 2 TB NVMe Gen4", 140),
-        P("motherboard", "X870 (AM5), ATX", 260), P("psu", "850 W ATX 3.1 80+ Gold", 130),
-        P("case", "Преміум ATX-корпус", 110), P("cooler", "Рідинне охолодження 360 мм", 110)])
-    ] },
-    workstation: { min: 1000, max: 4000, tiers: [
-      tier(1000, S(60, 32, 55, 85), [
-        P("cpu", "AMD Ryzen 7 5700X", 150), P("gpu", "Radeon RX 7600 XT 16GB", 330),
-        P("ram", "32 GB DDR4-3200 (2×16)", 70), P("ssd", "SSD 1 TB NVMe", 65),
-        P("motherboard", "B550 (AM4), ATX", 100), P("psu", "650 W 80+ Gold", 70),
-        P("case", "ATX-корпус", 60), P("cooler", "Башневий кулер", 35)]),
-      tier(1700, S(80, 55, 78, 92), [
-        P("cpu", "AMD Ryzen 9 7900", 380), P("gpu", "GeForce RTX 5060 Ti 16GB", 460),
-        P("ram", "64 GB DDR5-5600 (2×32)", 190), P("ssd", "SSD 2 TB NVMe Gen4", 110),
-        P("motherboard", "B650 (AM5), ATX", 150), P("psu", "750 W 80+ Gold", 90),
-        P("case", "ATX-корпус", 80), P("cooler", "Двобаштовий кулер", 45)]),
-      tier(2600, S(92, 78, 90, 97), [
-        P("cpu", "AMD Ryzen 9 9950X", 580), P("gpu", "GeForce RTX 5070 Ti 16GB", 800),
-        P("ram", "64 GB DDR5-6000 (2×32)", 220), P("ssd", "SSD 2 TB NVMe Gen4", 140),
-        P("motherboard", "X870 (AM5), ATX", 260), P("psu", "850 W ATX 3.1 80+ Gold", 130),
-        P("case", "ATX-корпус", 90), P("cooler", "Рідинне охолодження 360 мм", 110)]),
-      tier(4000, S(100, 96, 100, 100), [
-        P("cpu", "AMD Ryzen 9 9950X3D", 700), P("gpu", "GeForce RTX 5090 32GB", 2300),
-        P("ram", "128 GB DDR5-5600 (4×32)", 430), P("ssd", "SSD 4 TB NVMe Gen4", 280),
-        P("motherboard", "X870E (AM5), ATX", 380), P("psu", "1200 W ATX 3.1 80+ Platinum", 240),
-        P("case", "Преміум ATX-корпус", 130), P("cooler", "Рідинне охолодження 360 мм", 130)])
-    ] },
-    office: { min: 300, max: 900, tiers: [
-      tier(350, S(12, 4, 15, 70), [
-        P("cpu", "Intel Core i3-12100", 110), P("gpu", "Вбудована графіка (iGPU)", 0),
-        P("ram", "8 GB DDR4-3200", 22), P("ssd", "SSD 256 GB NVMe", 28),
-        P("motherboard", "H610 (LGA1700), mATX", 70), P("psu", "450 W 80+ Bronze", 40),
-        P("case", "Компактний mATX-корпус", 45), P("cooler", "Боксовий кулер", 0)]),
-      tier(550, S(20, 8, 30, 85), [
-        P("cpu", "AMD Ryzen 5 8500G", 170), P("gpu", "Вбудована графіка (iGPU)", 0),
-        P("ram", "16 GB DDR5-5600", 50), P("ssd", "SSD 512 GB NVMe", 40),
-        P("motherboard", "A620 (AM5), mATX", 90), P("psu", "500 W 80+ Bronze", 45),
-        P("case", "Тихий mATX-корпус", 55), P("cooler", "Боксовий кулер", 0)]),
-      tier(700, S(28, 12, 42, 92), [
-        P("cpu", "AMD Ryzen 7 8700G", 270), P("gpu", "Вбудована графіка (iGPU)", 0),
-        P("ram", "32 GB DDR5-5600", 90), P("ssd", "SSD 1 TB NVMe", 65),
-        P("motherboard", "B650 (AM5), mATX", 120), P("psu", "550 W 80+ Gold", 60),
-        P("case", "Тихий mATX-корпус", 60), P("cooler", "Башневий кулер", 30)]),
-      tier(900, S(32, 15, 50, 97), [
-        P("cpu", "AMD Ryzen 7 8700G", 270), P("gpu", "Вбудована графіка (iGPU)", 0),
-        P("ram", "32 GB DDR5-6000", 100), P("ssd", "SSD 2 TB NVMe", 110),
-        P("motherboard", "B650 (AM5), ATX", 150), P("psu", "650 W 80+ Gold", 70),
-        P("case", "Тихий ATX-корпус", 80), P("cooler", "Башневий кулер", 40)])
-    ] },
-    mini: { min: 400, max: 1500, tiers: [
-      tier(450, S(15, 6, 22, 78), [
-        P("cpu", "Intel Core i3-12100", 110), P("gpu", "Вбудована графіка (iGPU)", 0),
-        P("ram", "16 GB DDR4 SO-DIMM", 45), P("ssd", "SSD 512 GB NVMe", 40),
-        P("motherboard", "H610 mini-ITX", 95), P("psu", "Зовнішній блок живлення 120 W", 40),
-        P("case", "Mini-ITX корпус", 70), P("cooler", "Низькопрофільний кулер", 25)]),
-      tier(750, S(30, 14, 38, 90), [
-        P("cpu", "AMD Ryzen 7 8700G", 270), P("gpu", "Вбудована графіка (iGPU)", 0),
-        P("ram", "32 GB DDR5-5600", 90), P("ssd", "SSD 1 TB NVMe", 65),
-        P("motherboard", "A620 mini-ITX (AM5)", 130), P("psu", "SFX 450 W 80+ Gold", 80),
-        P("case", "Mini-ITX корпус", 80), P("cooler", "Низькопрофільний кулер", 35)]),
-      tier(1100, S(72, 42, 50, 92), [
-        P("cpu", "AMD Ryzen 5 7600", 200), P("gpu", "Radeon RX 7600 8GB (компактна)", 270),
-        P("ram", "32 GB DDR5-6000", 100), P("ssd", "SSD 1 TB NVMe Gen4", 70),
-        P("motherboard", "B650 mini-ITX (AM5)", 190), P("psu", "SFX 650 W 80+ Gold", 100),
-        P("case", "Mini-ITX корпус з місцем під GPU", 100), P("cooler", "Низькопрофільний кулер", 40)]),
-      tier(1500, S(92, 66, 62, 95), [
-        P("cpu", "AMD Ryzen 7 7800X3D", 380), P("gpu", "GeForce RTX 5060 Ti 16GB (компактна)", 470),
-        P("ram", "32 GB DDR5-6000", 105), P("ssd", "SSD 2 TB NVMe Gen4", 110),
-        P("motherboard", "B650I mini-ITX (AM5)", 200), P("psu", "SFX 750 W 80+ Gold", 120),
-        P("case", "Mini-ITX корпус з місцем під GPU", 110), P("cooler", "Рідинне охолодження 240 мм", 90)])
-    ] }
+    updatedAt: null,
+    currency: "EUR",
+    profiles: [
+      { id: "gaming", minBudget: 650, maxBudget: 2500, defaultBudget: 1200, tiers: [
+        ft(700, "Старт у 1080p", "Підходить для кіберспорту у 1080p і невимогливих ігор на помірних налаштуваннях.", fs(48, 26, 40, 73), [
+          fp("cpu", "AMD Ryzen 5 5600 Boxed", 138), fp("gpu", "ASRock Intel Arc A380 Challenger ITX 6 GB OC", 170),
+          fp("ram", DDR4_16, 125), fp("ssd", "Lexar NM620 512 GB NVMe", 89),
+          fp("mobo", "ASRock B550M-HDV", 75), fp("psu_case", UNI_PSU, 125)]),
+        ft(1200, "Швидкі 1080p", "Дає високу частоту кадрів у 1080p і дозволяє грати у 1440p з масштабуванням.", fs(83, 64, 59, 67), [
+          fp("cpu", "AMD Ryzen 5 5600 Boxed", 138), fp("gpu", "GeForce RTX 5060 8 GB", 539),
+          fp("ram", DDR4_32, 255), fp("ssd", NV3, 155),
+          fp("mobo", "ASRock B550M-HDV", 75), fp("psu_case", UNI_PSU, 125)]),
+        ft(1950, "Швидкі 1440p", "Підходить для монітора з високою частотою оновлення у 1440p та вибіркових ігор у 4K.", fs(94, 90, 70, 61), [
+          fp("cpu", "AMD Ryzen 5 9600X", 193), fp("gpu", "Radeon RX 9070 16 GB", 949),
+          fp("ram", "Crucial DDR5-4800 16 GB (1×16 GB) CT16G48C40U5", 290), fp("ssd", NV3, 155),
+          fp("mobo", "ASRock B850M Pro RS", 130), fp("psu_case", UNI_PSU2, 185)])
+      ] },
+      { id: "workstation", minBudget: 800, maxBudget: 2500, defaultBudget: 1400, tiers: [
+        ft(1150, "Монтаж із проксі", "Прискорює ефекти у відеоредакторі й дозволяє монтувати матеріал 4K із проксі.", fs(70, 50, 70, 71), [
+          fp("cpu", "Intel Core i5-14400 Boxed", 190), fp("gpu", "GeForce RTX 4060 8 GB", 336),
+          fp("ram", DDR4_32, 255), fp("ssd", NV3, 155),
+          fp("mobo", "ASUS Prime B760-Plus D4", 120), fp("psu_case", UNI_PSU, 125)]),
+        ft(1900, "Великі сцени 3D", "Відеопам’ять обсягом 16 ГБ вміщує складніші сцени Blender і важчі ефекти в 4K.", fs(89, 76, 91, 62), [
+          fp("cpu", "Intel Core i7-14700 Boxed", 349), fp("gpu", "ASUS Dual GeForce RTX 5060 Ti 16 GB OC", 820),
+          fp("ram", DDR4_32, 255), fp("ssd", "Samsung 990 PRO 1 TB NVMe", 229),
+          fp("mobo", "ASUS Prime B760-Plus D4", 120), fp("psu_case", UNI_PSU3, 205)])
+      ] },
+      { id: "office", minBudget: 450, maxBudget: 1100, defaultBudget: 650, tiers: [
+        ft(650, "Офіс щодня", "Витримує браузер із багатьма вкладками, відеозустрічі та роботу з таблицями.", fs(17, 8, 48, 83), [
+          fp("cpu", "Intel Core i5-12400 Boxed", 179), fp("gpu", IGPU, 0),
+          fp("ram", DDR4_16, 125), fp("ssd", NV3, 155),
+          fp("mobo", "MSI PRO H610M-E DDR4", 69), fp("psu_case", "be quiet! System Power 11 450 W + Aerocool CS-103", 90)]),
+        ft(850, "Великі таблиці", "Дає змогу одночасно працювати з великими таблицями, звітами й десятками вкладок.", fs(19, 9, 59, 86), [
+          fp("cpu", "Intel Core i5-14400 Boxed", 190), fp("gpu", IGPU, 0),
+          fp("ram", DDR4_32, 255), fp("ssd", NV3, 155),
+          fp("mobo", "ASUS Prime B760-Plus D4", 120), fp("psu_case", UNI_PSU, 125)])
+      ] },
+      { id: "mini", minBudget: 450, maxBudget: 1200, defaultBudget: 750, tiers: [
+        ft(650, "Компактний офіс", "Працює з багатьма вкладками й офісними програмами та підходить для легких ігор.", fs(30, 14, 45, 80), [
+          fp("system", "ASRock DeskMini X300/2.5G + низькопрофільний кулер", 185), fp("cpu", "AMD Ryzen 5 5500GT Boxed", 175),
+          fp("ram", "Kingston Fury Impact DDR4-3200 SO-DIMM 16 GB (2×8 GB)", 140), fp("ssd", NV3, 155)]),
+        ft(850, "Міні для багатозадачності", "Вісім ядер допомагають у багатозадачності, а два мережеві порти дають змогу підключити дві мережі.", fs(27, 13, 54, 86), [
+          fp("system", "Acer Revo Box RB102-BARR (16 GB / 512 GB)", 704), fp("cpu", "AMD Ryzen 7 7730U (у комплекті)", 0),
+          fp("ram", "16 GB DDR4 SO-DIMM (у комплекті)", 0), fp("ssd", "512 GB NVMe SSD (у комплекті)", 0)])
+      ] }
+    ]
   };
 
-  /* ---------- normalising loaded data (tolerant to field naming) ---------- */
-  var BUCKET_OF = { gpu: "gpu", cpu: "cpu", ram: "memory", ssd: "memory" };
-  var BUCKETS = ["gpu", "cpu", "memory", "platform"];
-  var BUCKET_COLORS = { gpu: "#1D4ED8", cpu: "#0F766E", memory: "#B45309", platform: "#64748B" };
-  var TYPES = ["gaming", "workstation", "office", "mini"];
-
-  function pick(o, keys) {
-    for (var i = 0; i < keys.length; i++) if (o[keys[i]] != null) return o[keys[i]];
-    return undefined;
-  }
-  function categoryKey(raw) {
-    var s = String(raw || "").toLowerCase();
-    if (/cool|кулер|охол/.test(s)) return "cooler";
-    if (/gpu|video|graphic|vga|відеокарт/.test(s)) return "gpu";
-    if (/cpu|proc|процес/.test(s)) return "cpu";
-    if (/mother|mobo|board|мат/.test(s)) return "motherboard";
-    if (/\bram\b|memory|dimm|пам/.test(s)) return "ram";
-    if (/ssd|nvme|storage|disk|hdd|накоп/.test(s)) return "ssd";
-    if (/psu_case/.test(s)) return "case";
-    if (/psu|power|живл|\bбж\b/.test(s)) return "psu";
-    if (/case|chassis|system|корпус/.test(s)) return "case";
-    return "other";
-  }
-  function normScores(sc) {
-    var out = { g1080: 0, g1440: 0, creative: 0, office: 0 };
-    if (!sc || typeof sc !== "object") return out;
-    var vals = [];
-    Object.keys(sc).forEach(function (k) {
-      var v = Number(sc[k]);
-      if (isNaN(v)) return;
-      vals.push(v);
-      var key = /1080/.test(k) ? "g1080" : /1440|2k/i.test(k) ? "g1440" :
-        /render|creat|work|edit|3d|video|монтаж/i.test(k) ? "creative" :
-        /office|multi|daily|quiet|офіс/i.test(k) ? "office" : null;
-      if (key) out[key] = v;
-    });
-    var scale = Math.max.apply(null, vals.concat([0])) <= 10 ? 10 : 1;
-    Object.keys(out).forEach(function (k) { out[k] = clamp(out[k] * scale, 0, 100); });
-    return out;
-  }
+  /* ---------- data normalisation ---------- */
   function normPart(p) {
-    var src = String(pick(p, ["priceSource", "source", "price_source"]) || "");
-    var live = p.live === true || p.is_live === true || /live/i.test(src);
+    var name = String(p.name || "");
     return {
-      category: categoryKey(pick(p, ["category", "type", "slot", "kind"])),
-      name: String(pick(p, ["name", "title", "model"]) || ""),
-      price: Number(pick(p, ["estEur", "price", "price_eur", "price_nl", "eur"])) || 0,
-      live: live,
-      url: safeUrl(pick(p, ["url", "link", "store_url"])) || search(String(pick(p, ["name", "title", "model"]) || "")),
-      store: pick(p, ["store", "shop"]) || ""
+      slot: String(p.slot || "other"),
+      name: name,
+      price: num(p.estEur),
+      live: p.priceSource === "live_nl",
+      shop: p.shop ? String(p.shop) : "",
+      url: safeUrl(p.url) || search(name)
     };
   }
-  function normProfile(raw) {
-    if (!raw || typeof raw !== "object") return null;
-    var list = pick(raw, ["tiers", "builds"]);
-    if (!Array.isArray(list)) return null;
-    var tiers = list.map(function (tr) {
-      var parts = (Array.isArray(tr.parts) ? tr.parts : []).map(normPart);
-      var sum = parts.reduce(function (a, p) { return a + p.price; }, 0);
-      var budget = Number(pick(tr, ["budget", "budget_eur", "total", "price"])) || sum;
-      return { budget: budget, label: tr.label || "", summary: tr.summary || "", scores: normScores(tr.scores), parts: parts };
-    }).filter(function (tr) { return tr.budget > 0 && tr.parts.length; })
-      .sort(function (a, b) { return a.budget - b.budget; });
-    if (!tiers.length) return null;
-    var min = Number(pick(raw, ["min", "minBudget"])) || Math.floor(tiers[0].budget / 50) * 50;
-    var max = Number(pick(raw, ["max", "maxBudget"])) || Math.ceil(tiers[tiers.length - 1].budget / 50) * 50;
-    if (max <= min) max = min + 50;
-    return { min: min, max: max, defaultBudget: Number(raw.defaultBudget) || null, presets: Array.isArray(raw.presets) ? raw.presets.map(Number) : null, tiers: tiers };
+  function normTier(tr) {
+    if (!tr || !Array.isArray(tr.parts) || !tr.parts.length) return null;
+    var parts = tr.parts.map(normPart);
+    var sum = parts.reduce(function (a, p) { return a + p.price; }, 0);
+    var budget = num(tr.budget) || sum;
+    if (budget <= 0) return null;
+    var scores = {};
+    SCORE_KEYS.forEach(function (k) { scores[k] = clamp(num(tr.scores && tr.scores[k]), 0, 100); });
+    var alloc = {};
+    var rawAlloc = Array.isArray(tr.allocation) ? tr.allocation : deriveAllocation(tr.parts.map(function (p) { return { slot: p.slot, estEur: num(p.estEur) }; }));
+    rawAlloc.forEach(function (a) { if (a && a.key) alloc[a.key] = { pct: clamp(num(a.pct), 0, 100), eur: num(a.eur) }; });
+    return { budget: budget, label: String(tr.label || ""), summary: String(tr.summary || ""), scores: scores, parts: parts, total: sum, alloc: alloc };
   }
-  function normalize(data) {
-    var src = data && (data.profiles || data);
-    if (Array.isArray(src)) {
-      var map = {};
-      src.forEach(function (item) { if (item && item.id) map[item.id] = item; });
-      src = map;
-    }
-    var out = {};
-    TYPES.forEach(function (k) {
-      var p = src && normProfile(src[k]);
-      if (p) out[k] = p;
+  function normalize(json) {
+    var list = json && Array.isArray(json.profiles) ? json.profiles : [];
+    var db = {};
+    list.forEach(function (p) {
+      if (!p || TYPES.indexOf(p.id) < 0 || !Array.isArray(p.tiers)) return;
+      var tiers = p.tiers.map(normTier).filter(Boolean).sort(function (a, b) { return a.budget - b.budget; });
+      if (!tiers.length) return;
+      var min = num(p.minBudget) || tiers[0].budget;
+      var max = num(p.maxBudget) || tiers[tiers.length - 1].budget;
+      if (max <= min) max = min + 50;
+      db[p.id] = { id: p.id, min: min, max: max, def: clamp(num(p.defaultBudget) || tiers[0].budget, min, max), tiers: tiers };
     });
-    return out;
+    return db;
   }
 
   /* ---------- state ---------- */
   var DB = normalize(FALLBACK);
+  var META = { updatedAt: FALLBACK.updatedAt };
   var state = { type: "gaming", budget: 1200, tierRef: null };
-  var segs = {};      // bucket -> { bar, circle, pct, eur }
-  var scoreEls = {};  // key -> { val, fill }
+  var current = null;      // active view
+  var segs = {};           // bucket -> { bar, circle, pct, eur }
+  var capEls = {};         // key -> { val, fill }
 
   var rangeEl = $("#budget-range");
   var outEl = $("#budget-out");
-  var CIRC = 100;
 
-  /* ---------- workbench building blocks ---------- */
+  /* ---------- router ---------- */
+  function viewFromHash() {
+    var h = location.hash.replace(/^#/, "");
+    return VIEWS.indexOf(h) >= 0 ? h : null;
+  }
+
+  function updateHeaderCta() {
+    var cta = $("#header-cta");
+    if (current === "builder") {
+      cta.textContent = t("nav.ctaContact");
+      cta.setAttribute("href", "#contact");
+    } else {
+      cta.textContent = t("nav.ctaBuilder");
+      cta.setAttribute("href", "#builder");
+    }
+  }
+
+  function show(view, focus) {
+    VIEWS.forEach(function (v) {
+      var s = $("#view-" + v);
+      if (v === view) {
+        s.hidden = false;
+        s.classList.remove("is-entering");
+        reflow(s);
+        s.classList.add("is-entering");
+      } else {
+        s.hidden = true;
+        s.classList.remove("is-entering");
+      }
+    });
+    $$("[data-route]").forEach(function (a) {
+      if (a.dataset.route === view && a.closest("#nav")) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    current = view;
+    updateHeaderCta();
+    window.scrollTo(0, 0);
+    if (view === "builder") renderBuilder(true);
+    if (focus) {
+      var h = $("#view-" + view + " h1");
+      if (h) h.focus({ preventScroll: true });
+    }
+  }
+
+  function go(view) {
+    if (location.hash === "#" + view) show(view, true);
+    else location.hash = "#" + view;
+  }
+
+  function initRouter() {
+    window.addEventListener("hashchange", function () {
+      var v = viewFromHash() || "home";
+      if (v !== current) show(v, true);
+    });
+    show(viewFromHash() || "home", false);
+
+    var header = $("#site-header");
+    function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 4); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // home showcase cards open the builder with a preset
+    $$("[data-preset-type]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        openBuilder(a.dataset.presetType, Number(a.dataset.presetBudget));
+      });
+    });
+    // buttons that open the contact view on a specific tab
+    $$("[data-open-contact]").forEach(function (b) {
+      b.addEventListener("click", function () { openContact(b.dataset.openContact); });
+    });
+    // buy-back chips prefill the form
+    $$("[data-buy-chip]").forEach(function (b) {
+      b.addEventListener("click", function () { addBuybackItem(b.textContent); });
+    });
+  }
+
+  function openBuilder(type, budget) {
+    setType(type, budget);
+    go("builder");
+  }
+  function openContact(mode) {
+    setMode(mode);
+    go("contact");
+  }
+
+  /* ---------- builder: static parts ---------- */
   function buildTypeTabs() {
     var wrap = $("#type-tabs");
     wrap.textContent = "";
@@ -261,39 +308,36 @@
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") d = -1;
       if (!d) return;
       e.preventDefault();
-      setType(TYPES[(i + d + TYPES.length) % TYPES.length], true);
+      setType(TYPES[(i + d + TYPES.length) % TYPES.length], undefined, true);
     });
   }
 
   function buildDiagrams() {
     var stack = $("#stack"), legend = $("#legend"), donut = $("#donut");
-    var donutTitle = $("#donut");
-    donutTitle.setAttribute("aria-label", t("builder.donutLabel"));
     BUCKETS.forEach(function (k) {
-      var bar = el("span");
-      bar.style.background = BUCKET_COLORS[k];
+      var bar = el("span", "b-" + k);
       stack.appendChild(bar);
 
-      var c = svgEl("circle", { "class": "donut-seg", cx: 21, cy: 21, r: 15.9155, stroke: BUCKET_COLORS[k],
-        "stroke-dasharray": "0 " + CIRC, "stroke-dashoffset": 0 });
+      var c = svgEl("circle", {
+        "class": "donut-seg b-" + k, cx: 21, cy: 21, r: 15.9155,
+        "stroke-dasharray": "0 " + CIRC, "stroke-dashoffset": 0
+      });
       donut.appendChild(c);
 
-      var li = el("li");
-      var sw = el("span", "sw"); sw.style.background = BUCKET_COLORS[k];
-      var name = el("span", null, t("builder.buckets." + k));
+      var li = el("li", "b-" + k);
       var pct = el("span", "pct", "0%");
-      var amount = el("span", "eur", "€0");
-      [sw, name, pct, amount].forEach(function (n) { li.appendChild(n); });
+      var amount = el("span", "eur", eur(0));
+      [el("span", "sw"), el("span", null, t("builder.buckets." + k)), pct, amount].forEach(function (n) { li.appendChild(n); });
       legend.appendChild(li);
       segs[k] = { bar: bar, circle: c, pct: pct, eur: amount };
     });
 
-    var list = $("#scores");
-    ["g1080", "g1440", "creative", "office"].forEach(function (k) {
+    var list = $("#caps");
+    SCORE_KEYS.forEach(function (k) {
       var li = el("li");
-      var head = el("div", "score-head");
-      var val = el("b", null, "0%");
-      head.appendChild(el("span", null, t("builder.scores." + k)));
+      var head = el("div", "cap-head");
+      var val = el("b", "num", "0%");
+      head.appendChild(el("span", null, t("builder.caps." + k)));
       head.appendChild(val);
       var m = el("div", "meter");
       m.setAttribute("role", "presentation");
@@ -301,118 +345,130 @@
       m.appendChild(fill);
       li.appendChild(head); li.appendChild(m);
       list.appendChild(li);
-      scoreEls[k] = { val: val, fill: fill };
+      capEls[k] = { val: val, fill: fill };
     });
   }
 
-  function bucketRatios(tr) {
-    var sums = { gpu: 0, cpu: 0, memory: 0, platform: 0 }, total = 0;
-    tr.parts.forEach(function (p) {
-      sums[BUCKET_OF[p.category] || "platform"] += p.price;
-      total += p.price;
-    });
-    BUCKETS.forEach(function (k) { sums[k] = total ? sums[k] / total : 0.25; });
-    return sums;
-  }
-
+  /* ---------- builder: rendering ---------- */
   function currentTier() {
     var tiers = DB[state.type].tiers, chosen = tiers[0];
     for (var i = 0; i < tiers.length; i++) if (tiers[i].budget <= state.budget) chosen = tiers[i];
     return chosen;
   }
 
-  function updateDiagrams(tr) {
-    var ratios = bucketRatios(tr), start = 0, summary = [];
-    // integer percentages that sum to exactly 100
-    var pcts = BUCKETS.map(function (k) { return Math.floor(ratios[k] * 100); });
-    var rest = 100 - pcts.reduce(function (a, b) { return a + b; }, 0);
-    BUCKETS.map(function (k, i) { return { i: i, f: ratios[k] * 100 - pcts[i] }; })
-      .sort(function (a, b) { return b.f - a.f; })
-      .slice(0, rest).forEach(function (x) { pcts[x.i]++; });
-    // euro amounts sum to the budget
-    var eurs = BUCKETS.map(function (k) { return Math.round(ratios[k] * state.budget); });
-    var diff = state.budget - eurs.reduce(function (a, b) { return a + b; }, 0);
-    eurs[eurs.indexOf(Math.max.apply(null, eurs))] += diff;
+  function resetVisuals() {
+    BUCKETS.forEach(function (k) {
+      segs[k].bar.style.width = "0%";
+      segs[k].circle.setAttribute("stroke-dasharray", "0 " + CIRC);
+      segs[k].circle.setAttribute("stroke-dashoffset", "0");
+    });
+    SCORE_KEYS.forEach(function (k) { capEls[k].fill.style.transform = "scaleX(0)"; });
+  }
 
-    BUCKETS.forEach(function (k, i) {
-      var s = segs[k], share = ratios[k] * 100;
-      s.bar.style.width = share + "%";
-      var len = Math.max(0, share - (share > 1 ? 0.6 : 0));
+  // Restart the SVG / bar animations from zero each time the builder view opens.
+  function renderBuilder(fresh) {
+    if (fresh) {
+      resetVisuals();
+      reflow($("#donut"));
+      requestAnimationFrame(function () { updateDiagrams(currentTier()); });
+    } else {
+      updateDiagrams(currentTier());
+    }
+  }
+
+  function updateDiagrams(tr) {
+    var start = 0, summary = [];
+    BUCKETS.forEach(function (k) {
+      var a = tr.alloc[k] || { pct: 0, eur: 0 }, s = segs[k];
+      var share = Math.min(a.pct, CIRC - start);
+      s.bar.style.width = a.pct + "%";
+      var len = Math.max(0, share - (share > 2 ? 0.5 : 0));
       s.circle.setAttribute("stroke-dasharray", len.toFixed(3) + " " + (CIRC - len).toFixed(3));
       s.circle.setAttribute("stroke-dashoffset", (-start).toFixed(3));
       start += share;
-      s.pct.textContent = pcts[i] + "%";
-      s.eur.textContent = eur(eurs[i]);
-      summary.push(t("builder.buckets." + k) + " " + pcts[i] + "%, " + eur(eurs[i]));
+      s.pct.textContent = a.pct + "%";
+      s.eur.textContent = eur(a.eur);
+      summary.push(t("builder.buckets." + k) + " " + a.pct + "%, " + eur(a.eur));
     });
     $("#stack").setAttribute("aria-label", t("builder.allocationLabel") + ": " + summary.join("; "));
-    $("#donut").setAttribute("aria-label", t("builder.donutLabel") + " " + eur(state.budget));
+    $("#donut").setAttribute("aria-label", t("builder.donutLabel") + " " + eur(state.budget) + ". " + summary.join("; "));
     $("#donut-total").textContent = eur(state.budget);
 
-    Object.keys(scoreEls).forEach(function (k) {
+    SCORE_KEYS.forEach(function (k) {
       var v = Math.round(tr.scores[k] || 0);
-      scoreEls[k].fill.style.width = v + "%";
-      scoreEls[k].val.textContent = v + "%";
+      capEls[k].fill.style.transform = "scaleX(" + v / 100 + ")";
+      capEls[k].val.textContent = v + "%";
     });
   }
 
-  function renderTable(tr) {
-    var body = $("#parts-body"), total = 0;
+  function renderTier(tr) {
+    $("#tier-label").textContent = tr.label;
+    $("#tier-budget").textContent = t("builder.tierBudget", { budget: eur(tr.budget) });
+    $("#tier-summary").textContent = tr.summary;
+
+    var priced = tr.parts.filter(function (p) { return p.price > 0; });
+    var live = priced.filter(function (p) { return p.live; }).length;
+    var upd = $("#pill-updated"), cnt = $("#pill-live");
+    upd.hidden = !META.updatedAt;
+    if (META.updatedAt) upd.textContent = t("builder.updated", { date: fmtDate(META.updatedAt) });
+    cnt.hidden = !live;
+    if (live) cnt.textContent = t("builder.liveCount", { n: live, m: priced.length });
+
+    var body = $("#parts-body");
     body.textContent = "";
-    tr.parts.forEach(function (p) {
-      total += p.price;
+    tr.parts.forEach(function (p, i) {
       var row = el("tr");
-      row.appendChild(el("th", null, t("builder.table.categories." + p.category)));
-      row.lastChild.setAttribute("scope", "row");
+      row.style.animationDelay = i * 30 + "ms";
+      var th = el("th", null, t("builder.table.slots." + (dict.builder.table.slots[p.slot] ? p.slot : "other")));
+      th.setAttribute("scope", "row");
+      row.appendChild(th);
       row.appendChild(el("td", null, p.name));
 
       var priceTd = el("td", "num");
       var box = el("div", "price-cell");
-      box.appendChild(el("span", null, p.price ? eur(p.price) : "—"));
-      var badge = el("span", "src" + (p.live ? " live" : ""), t(p.live ? "builder.table.live" : "builder.table.ref"));
-      badge.title = t(p.live ? "builder.table.liveTitle" : "builder.table.refTitle");
-      box.appendChild(badge);
+      box.appendChild(el("span", "amount", p.price ? eur(p.price) : t("builder.table.included")));
+      if (p.price) {
+        var badge = el("span", "src" + (p.live ? " live" : ""), t(p.live ? "builder.table.live" : "builder.table.ref"));
+        badge.title = t(p.live ? "builder.table.liveTitle" : "builder.table.refTitle");
+        box.appendChild(badge);
+      }
       priceTd.appendChild(box);
       row.appendChild(priceTd);
 
       var storeTd = el("td");
       if (p.url) {
-        var a = el("a", null, p.store ? String(p.store) : t("builder.table.storeLink"));
+        var a = el("a", null, p.shop || t("builder.table.storeLink"));
         a.href = p.url; a.target = "_blank"; a.rel = "noopener noreferrer";
         storeTd.appendChild(a);
       }
       row.appendChild(storeTd);
       body.appendChild(row);
     });
-    $("#parts-total").textContent = eur(total);
-    $("#tier-budget").textContent = eur(tr.budget);
+    $("#parts-total").textContent = eur(tr.total);
   }
 
   function update() {
     var prof = DB[state.type];
     state.budget = clamp(state.budget, prof.min, prof.max);
     rangeEl.value = state.budget;
+    rangeEl.style.setProperty("--fill", ((state.budget - prof.min) / (prof.max - prof.min)) * 100 + "%");
     outEl.textContent = eur(state.budget);
     rangeEl.setAttribute("aria-valuetext", eur(state.budget));
     $$(".chip", $("#presets")).forEach(function (c) {
       c.setAttribute("aria-pressed", String(Number(c.dataset.value) === state.budget));
     });
     var tr = currentTier();
-    if (tr !== state.tierRef) { state.tierRef = tr; renderTable(tr); }
-    updateDiagrams(tr);
+    if (tr !== state.tierRef) { state.tierRef = tr; renderTier(tr); }
+    if (current === "builder") updateDiagrams(tr);
     syncForm();
   }
 
   function buildPresets() {
-    var prof = DB[state.type], box = $("#presets"), vals = prof.presets;
-    if (!vals || !vals.length) {
-      vals = [];
-      for (var i = 0; i < 5; i++) {
-        var raw = prof.min + (prof.max - prof.min) * (i / 4);
-        vals.push(Math.round(raw / 100) * 100 || prof.min);
-      }
-    }
-    vals = vals.map(function (v) { return clamp(Math.round(v / 50) * 50, prof.min, prof.max); })
+    var prof = DB[state.type], box = $("#presets"), tiers = prof.tiers, vals = [];
+    var n = tiers.length;
+    if (n <= 5) vals = tiers.map(function (x) { return x.budget; });
+    else for (var i = 0; i < 5; i++) vals.push(tiers[Math.round(i * (n - 1) / 4)].budget);
+    vals = vals.map(function (v) { return clamp(v, prof.min, prof.max); })
       .filter(function (v, i, a) { return a.indexOf(v) === i; });
     box.textContent = "";
     vals.forEach(function (v) {
@@ -424,10 +480,12 @@
     });
   }
 
-  function setType(k, focus) {
+  function setType(k, budget, focus) {
     if (!DB[k]) return;
     state.type = k;
     var prof = DB[k];
+    if (budget != null && !isNaN(budget)) state.budget = budget;
+    state.budget = clamp(state.budget, prof.min, prof.max);
     rangeEl.min = prof.min; rangeEl.max = prof.max; rangeEl.step = 50;
     $("#range-min").textContent = eur(prof.min);
     $("#range-max").textContent = eur(prof.max);
@@ -457,12 +515,17 @@
     });
   }
 
-  function syncForm() {
-    // keep the (not yet touched) build fields in line with the workbench
-    if (form.dataset.touched) return;
+  function selectFormType(k) {
     var sel = $("#f-type");
-    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].dataset.type === state.type) sel.selectedIndex = i;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].dataset.type === k) sel.selectedIndex = i;
+  }
+
+  function syncForm() {
+    // keep the (not yet touched) build fields in line with the builder
+    if (form.dataset.touched) return;
+    selectFormType(state.type);
     $("#f-budget").value = state.budget;
+    updateMailto();
   }
 
   function updateMailto() {
@@ -476,8 +539,8 @@
     lines.push("", $("#f-message").value);
     var name = $("#f-name").value.trim();
     if (name) lines.push("", name);
-    var body = lines.join("\r\n").slice(0, 1500);
-    $("#mailto-link").href = "mailto:lebkoding2@gmail.com?subject=" +
+    var body = Array.from(lines.join("\r\n")).slice(0, 1500).join("");
+    $("#mailto-link").href = "mailto:" + EMAIL + "?subject=" +
       encodeURIComponent(t("contact.subjects." + mode)) + "&body=" + encodeURIComponent(body);
   }
 
@@ -491,6 +554,8 @@
       if (on) form.setAttribute("aria-labelledby", tab.id);
       if (on && focusTab) tab.focus();
     });
+    $("#f-type").disabled = m !== "build";
+    $("#f-budget").disabled = m !== "build";
     $("#f-subject").value = t("contact.subjects." + m);
     $("#f-mode").value = t("contact.modes." + m);
     $("#f-message-label").textContent = t("contact.fields.message." + m);
@@ -516,39 +581,42 @@
       if (e.target.id === "f-type" || e.target.id === "f-budget") form.dataset.touched = "1";
       updateMailto();
     });
-    $$("[data-mode]", $(".grid3")).forEach(function (b) {
-      b.addEventListener("click", function () {
-        setMode(b.dataset.mode);
-        goToForm();
-      });
-    });
     $("#cta-quote").addEventListener("click", prefillFromBuild);
     setMode("build");
   }
 
-  function goToForm() {
-    $("#contact").scrollIntoView({ behavior: "smooth", block: "start" });
-    setTimeout(function () { $("#f-name").focus({ preventScroll: true }); }, 450);
-  }
-
   function prefillFromBuild() {
     var tr = currentTier();
-    var typeName = t("builder.types." + state.type + ".name");
     setMode("build");
     form.dataset.touched = "1";
-    var sel = $("#f-type");
-    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].dataset.type === state.type) sel.selectedIndex = i;
+    selectFormType(state.type);
     $("#f-budget").value = state.budget;
     var lines = [t("builder.prefillHead"),
-      t("builder.prefillType") + ": " + typeName,
+      t("builder.prefillType") + ": " + t("builder.types." + state.type + ".name"),
       t("builder.prefillBudget") + ": " + eur(state.budget),
-      "", t("builder.prefillParts") + ":"];
+      "", t("builder.prefillParts") + " (" + tr.label + "):"];
     tr.parts.forEach(function (p) {
-      lines.push("- " + t("builder.table.categories." + p.category) + ": " + p.name + (p.price ? " (~" + eur(p.price) + ")" : ""));
+      var slot = t("builder.table.slots." + (dict.builder.table.slots[p.slot] ? p.slot : "other"));
+      lines.push("- " + slot + ": " + p.name + (p.price ? " (~" + eur(p.price) + ")" : ""));
     });
+    lines.push("", t("builder.prefillTotal") + ": " + eur(tr.total));
     $("#f-message").value = lines.join("\n");
     updateMailto();
-    goToForm();
+    go("contact");
+  }
+
+  function addBuybackItem(text) {
+    setMode("buyback");
+    var box = $("#f-message"), val = box.value;
+    var head = t("services.buyback.prefillHead");
+    if (val.indexOf(t("builder.prefillHead")) === 0) val = "";
+    var line = "- " + text;
+    if (val.indexOf(line) < 0) {
+      if (!val.trim()) val = head;
+      box.value = val.replace(/\s+$/, "") + "\n" + line + "\n";
+    }
+    updateMailto();
+    go("contact");
   }
 
   /* ---------- legal dialogs ---------- */
@@ -569,6 +637,15 @@
     });
   }
 
+  /* ---------- images: degrade gracefully if a photo is missing ---------- */
+  function initImages() {
+    $$("img").forEach(function (img) {
+      function bad() { if (img.parentNode) img.parentNode.classList.add("img-missing"); }
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) bad();
+      else img.addEventListener("error", bad);
+    });
+  }
+
   /* ---------- data loading ---------- */
   function loadData() {
     if (location.protocol === "file:" || typeof fetch !== "function") return Promise.resolve();
@@ -577,6 +654,7 @@
       .then(function (json) {
         var loaded = normalize(json);
         Object.keys(loaded).forEach(function (k) { DB[k] = loaded[k]; });
+        META.updatedAt = json.updatedAt || null;
       })
       .catch(function () { /* keep inline fallback */ });
   }
@@ -588,13 +666,14 @@
     buildDiagrams();
     initDialogs();
     initForm();
+    initImages();
     rangeEl.addEventListener("input", function () { state.budget = Number(rangeEl.value); update(); });
+    state.budget = DB.gaming.def;
     setType("gaming");
+    initRouter();
     loadData().then(function () {
-      var prev = state.budget;
-      setType(state.type);
-      state.budget = prev;
-      update();
+      setType(state.type);   // re-render with live data, keeping the chosen budget
+      if (current === "builder") renderBuilder(false);
     });
   }
 
