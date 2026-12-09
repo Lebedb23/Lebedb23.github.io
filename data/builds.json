@@ -1,0 +1,1659 @@
+{
+  "updatedAt": "2026-12-09",
+  "currency": "EUR",
+  "storesTracked": 13,
+  "liveMatchedParts": 56,
+  "profiles": [
+    {
+      "id": "gaming",
+      "minBudget": 650,
+      "maxBudget": 2500,
+      "defaultBudget": 1200,
+      "tiers": [
+        {
+          "budget": 700,
+          "label": "Старт у 1080p",
+          "summary": "Підходить для кіберспорту у 1080p і невимогливих ігор на помірних налаштуваннях.",
+          "scores": {
+            "gaming1080": 48,
+            "gaming1440": 26,
+            "work": 40,
+            "quiet": 73
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:ryzen-5-5600",
+              "name": "AMD Ryzen 5 5600 Boxed",
+              "estEur": 138,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/4278/285656/Socket-AM4-Processoren/AMD-Ryzen-5-5600-processor",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": null,
+              "name": "ASRock Intel Arc A380 Challenger ITX 6 GB OC",
+              "estEur": 170,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASRock+Intel+Arc+A380+Challenger+ITX+6+GB+OC",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 16 GB (2×8 GB)",
+              "estEur": 125,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+16+GB+%282%C3%978+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:lexar-nm620:512gb",
+              "name": "Lexar NM620 512 GB NVMe",
+              "estEur": 89,
+              "shop": "Informatique",
+              "url": "https://www.informatique.nl/211178/lexar-nm620-ssd-512gb-m-2-nvme.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-d28fea6e1a7a4a2045c3",
+              "name": "ASRock B550M-HDV",
+              "estEur": 75,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/4286/287615/AMD-Socket-AM4-Moederborden/ASRock-B550M-HDV-moederbord",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair CX550 + Montech AIR 903 Base",
+              "estEur": 125,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+CX550+%2B+Montech+AIR+903+Base",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 23,
+              "eur": 170
+            },
+            {
+              "key": "cpu",
+              "pct": 19,
+              "eur": 138
+            },
+            {
+              "key": "memory_storage",
+              "pct": 30,
+              "eur": 214
+            },
+            {
+              "key": "platform",
+              "pct": 28,
+              "eur": 200
+            }
+          ]
+        },
+        {
+          "budget": 950,
+          "label": "Комфортні 1080p",
+          "summary": "Запускає більшість ігор у 1080p із високими налаштуваннями та DLSS за потреби.",
+          "scores": {
+            "gaming1080": 73,
+            "gaming1440": 52,
+            "work": 48,
+            "quiet": 69
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:ryzen-5-5600",
+              "name": "AMD Ryzen 5 5600 Boxed",
+              "estEur": 138,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/4278/285656/Socket-AM4-Processoren/AMD-Ryzen-5-5600-processor",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": "gpu:rtx-4060-8g",
+              "name": "GeForce RTX 4060 8 GB",
+              "estEur": 336,
+              "shop": "CAPS",
+              "url": "https://www.caps.nl/asus-dual-rtx4060-o8g-evo-white-nvidia-geforce-rtx-4060-8-gb-gddr6-id-990775.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 16 GB (2×8 GB)",
+              "estEur": 125,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+16+GB+%282%C3%978+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-d28fea6e1a7a4a2045c3",
+              "name": "ASRock B550M-HDV",
+              "estEur": 75,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/4286/287615/AMD-Socket-AM4-Moederborden/ASRock-B550M-HDV-moederbord",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair CX550 + Montech AIR 903 Base",
+              "estEur": 125,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+CX550+%2B+Montech+AIR+903+Base",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 35,
+              "eur": 336
+            },
+            {
+              "key": "cpu",
+              "pct": 15,
+              "eur": 138
+            },
+            {
+              "key": "memory_storage",
+              "pct": 29,
+              "eur": 280
+            },
+            {
+              "key": "platform",
+              "pct": 21,
+              "eur": 200
+            }
+          ]
+        },
+        {
+          "budget": 1200,
+          "label": "Швидкі 1080p",
+          "summary": "Дає високу частоту кадрів у 1080p і дозволяє грати у 1440p з масштабуванням.",
+          "scores": {
+            "gaming1080": 83,
+            "gaming1440": 64,
+            "work": 59,
+            "quiet": 67
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:ryzen-5-5600",
+              "name": "AMD Ryzen 5 5600 Boxed",
+              "estEur": 138,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/4278/285656/Socket-AM4-Processoren/AMD-Ryzen-5-5600-processor",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": "gpu:rtx-5060-8g",
+              "name": "GeForce RTX 5060 8 GB",
+              "estEur": 539,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/1963/297786/Nvidia-Videokaarten/Gigabyte-GeForce-RTX-5060-WINDFORCE-OC-8GB-Videokaart",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 32 GB (2×16 GB)",
+              "estEur": 255,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+32+GB+%282%C3%9716+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-d28fea6e1a7a4a2045c3",
+              "name": "ASRock B550M-HDV",
+              "estEur": 75,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/4286/287615/AMD-Socket-AM4-Moederborden/ASRock-B550M-HDV-moederbord",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair CX550 + Montech AIR 903 Base",
+              "estEur": 125,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+CX550+%2B+Montech+AIR+903+Base",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 42,
+              "eur": 539
+            },
+            {
+              "key": "cpu",
+              "pct": 11,
+              "eur": 138
+            },
+            {
+              "key": "memory_storage",
+              "pct": 32,
+              "eur": 410
+            },
+            {
+              "key": "platform",
+              "pct": 15,
+              "eur": 200
+            }
+          ]
+        },
+        {
+          "budget": 1550,
+          "label": "Комфортні 1440p",
+          "summary": "Справляється з сучасними іграми у 1440p на високих налаштуваннях без трасування променів.",
+          "scores": {
+            "gaming1080": 89,
+            "gaming1440": 81,
+            "work": 67,
+            "quiet": 63
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:ryzen-7-5700x",
+              "name": "AMD Ryzen 7 5700X",
+              "estEur": 199,
+              "shop": "Informatique",
+              "url": "https://www.informatique.nl/217361/amd-ryzen-7-5700x-boxed.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": "gpu:rx-9070-gre-12g",
+              "name": "Radeon RX 9070 GRE 12 GB",
+              "estEur": 729,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/gigabyte-radeon-rx-9070-gre-gaming-oc-12g/21973836/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 32 GB (2×16 GB)",
+              "estEur": 255,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+32+GB+%282%C3%9716+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-3e638b3ec464b2c5c1d6",
+              "name": "ASRock B550M Pro4",
+              "estEur": 105,
+              "shop": "Alternate",
+              "url": "https://www.alternate.nl/ASRock/B550M-PRO4-socket-AM4-moederbord/html/product/1648303",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair RM750e + Montech AIR 903 Base + Arctic Freezer 36",
+              "estEur": 185,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+RM750e+%2B+Montech+AIR+903+Base+%2B+Arctic+Freezer+36",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 45,
+              "eur": 729
+            },
+            {
+              "key": "cpu",
+              "pct": 12,
+              "eur": 199
+            },
+            {
+              "key": "memory_storage",
+              "pct": 25,
+              "eur": 410
+            },
+            {
+              "key": "platform",
+              "pct": 18,
+              "eur": 290
+            }
+          ]
+        },
+        {
+          "budget": 1950,
+          "label": "Швидкі 1440p",
+          "summary": "Підходить для монітора з високою частотою оновлення у 1440p та вибіркових ігор у 4K.",
+          "scores": {
+            "gaming1080": 94,
+            "gaming1440": 90,
+            "work": 70,
+            "quiet": 61
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:ryzen-5-9600x",
+              "name": "AMD Ryzen 5 9600X",
+              "estEur": 193,
+              "shop": "forComponents",
+              "url": "https://forcomponents.nl/products/amd-ryzen-5-9600x?variant=50367202656520",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": "gpu:rx-9070-16g",
+              "name": "Radeon RX 9070 16 GB",
+              "estEur": 949,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/xfx-swift-amd-radeon-rx-9070-oc-triple-fan-gaming-edition/21770790/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "Crucial DDR5-4800 16 GB (1×16 GB) CT16G48C40U5",
+              "estEur": 290,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Crucial+DDR5-4800+16+GB+%281%C3%9716+GB%29+CT16G48C40U5",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-b83b3835560dc9a2fd21",
+              "name": "ASRock B850M Pro RS",
+              "estEur": 130,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/8197/262437/AMD-Socket-AM5-Moederborden/ASRock-B850M-Pro-RS-moederbord",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair RM750e + Montech AIR 903 Base + Arctic Freezer 36",
+              "estEur": 185,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+RM750e+%2B+Montech+AIR+903+Base+%2B+Arctic+Freezer+36",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 50,
+              "eur": 949
+            },
+            {
+              "key": "cpu",
+              "pct": 10,
+              "eur": 193
+            },
+            {
+              "key": "memory_storage",
+              "pct": 23,
+              "eur": 445
+            },
+            {
+              "key": "platform",
+              "pct": 17,
+              "eur": 315
+            }
+          ]
+        },
+        {
+          "budget": 2450,
+          "label": "Ігри у 4K",
+          "summary": "Тягне багато ігор у 4K на високих налаштуваннях із масштабуванням у найважчих сценах.",
+          "scores": {
+            "gaming1080": 98,
+            "gaming1440": 97,
+            "work": 82,
+            "quiet": 63
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:ryzen-7-9800x3d",
+              "name": "AMD Ryzen 7 9800X3D",
+              "estEur": 399,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/amd-ryzen-7-9800x3d/80067775/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": "gpu:rx-9070-xt-16g",
+              "name": "Radeon RX 9070 XT 16 GB",
+              "estEur": 1049,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/1962/1724347/AMD-Videokaarten/PowerColor-Reaper-Radeon-RX-9070-XT-16GB-Videokaart",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "Patriot Viper Venom DDR5-6000 32 GB (2×16 GB) PVV532G600C36K",
+              "estEur": 530,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Patriot+Viper+Venom+DDR5-6000+32+GB+%282%C3%9716+GB%29+PVV532G600C36K",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-b83b3835560dc9a2fd21",
+              "name": "ASRock B850M Pro RS",
+              "estEur": 130,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/8197/262437/AMD-Socket-AM5-Moederborden/ASRock-B850M-Pro-RS-moederbord",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair RM850e + Montech AIR 903 Base + Thermalright Phantom Spirit 120 SE",
+              "estEur": 205,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+RM850e+%2B+Montech+AIR+903+Base+%2B+Thermalright+Phantom+Spirit+120+SE",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 42,
+              "eur": 1049
+            },
+            {
+              "key": "cpu",
+              "pct": 16,
+              "eur": 399
+            },
+            {
+              "key": "memory_storage",
+              "pct": 28,
+              "eur": 685
+            },
+            {
+              "key": "platform",
+              "pct": 14,
+              "eur": 335
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workstation",
+      "minBudget": 800,
+      "maxBudget": 2500,
+      "defaultBudget": 1400,
+      "tiers": [
+        {
+          "budget": 850,
+          "label": "Монтаж у 1080p",
+          "summary": "Підходить для обробки фото й монтажу у 1080p з апаратним кодуванням Quick Sync.",
+          "scores": {
+            "gaming1080": 19,
+            "gaming1440": 9,
+            "work": 60,
+            "quiet": 83
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:core-i5-14400",
+              "name": "Intel Core i5-14400 Boxed",
+              "estEur": 190,
+              "shop": "CAPS",
+              "url": "https://www.caps.nl/intel-core-i5-14400-srn46-boxed-id-915318.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": null,
+              "name": "Intel UHD Graphics 730 (у комплекті з CPU)",
+              "estEur": 0,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Intel+UHD+Graphics+730+%28%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%96+%D0%B7+CPU%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 32 GB (2×16 GB)",
+              "estEur": 255,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+32+GB+%282%C3%9716+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-38522b6808bbaf91d3bc",
+              "name": "ASUS Prime B760-Plus D4",
+              "estEur": 120,
+              "shop": "Yorcom",
+              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair RM650e + Montech AIR 903 Base + Arctic Freezer 36",
+              "estEur": 165,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+RM650e+%2B+Montech+AIR+903+Base+%2B+Arctic+Freezer+36",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "cpu",
+              "pct": 22,
+              "eur": 190
+            },
+            {
+              "key": "memory_storage",
+              "pct": 46,
+              "eur": 410
+            },
+            {
+              "key": "platform",
+              "pct": 32,
+              "eur": 285
+            }
+          ]
+        },
+        {
+          "budget": 1150,
+          "label": "Монтаж із проксі",
+          "summary": "Прискорює ефекти у відеоредакторі й дозволяє монтувати матеріал 4K із проксі.",
+          "scores": {
+            "gaming1080": 70,
+            "gaming1440": 50,
+            "work": 70,
+            "quiet": 71
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:core-i5-14400",
+              "name": "Intel Core i5-14400 Boxed",
+              "estEur": 190,
+              "shop": "CAPS",
+              "url": "https://www.caps.nl/intel-core-i5-14400-srn46-boxed-id-915318.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": "gpu:rtx-4060-8g",
+              "name": "GeForce RTX 4060 8 GB",
+              "estEur": 336,
+              "shop": "CAPS",
+              "url": "https://www.caps.nl/asus-dual-rtx4060-o8g-evo-white-nvidia-geforce-rtx-4060-8-gb-gddr6-id-990775.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 32 GB (2×16 GB)",
+              "estEur": 255,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+32+GB+%282%C3%9716+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-38522b6808bbaf91d3bc",
+              "name": "ASUS Prime B760-Plus D4",
+              "estEur": 120,
+              "shop": "Yorcom",
+              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair CX550 + Montech AIR 903 Base",
+              "estEur": 125,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+CX550+%2B+Montech+AIR+903+Base",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 28,
+              "eur": 336
+            },
+            {
+              "key": "cpu",
+              "pct": 16,
+              "eur": 190
+            },
+            {
+              "key": "memory_storage",
+              "pct": 35,
+              "eur": 410
+            },
+            {
+              "key": "platform",
+              "pct": 21,
+              "eur": 245
+            }
+          ]
+        },
+        {
+          "budget": 1450,
+          "label": "Монтаж 4K і базове 3D",
+          "summary": "Підходить для монтажу 4K та рендерингу нескладних сцен у Blender.",
+          "scores": {
+            "gaming1080": 81,
+            "gaming1440": 63,
+            "work": 78,
+            "quiet": 70
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:core-i5-14400",
+              "name": "Intel Core i5-14400 Boxed",
+              "estEur": 190,
+              "shop": "CAPS",
+              "url": "https://www.caps.nl/intel-core-i5-14400-srn46-boxed-id-915318.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": "gpu:rtx-5060-8g",
+              "name": "GeForce RTX 5060 8 GB",
+              "estEur": 539,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/1963/297786/Nvidia-Videokaarten/Gigabyte-GeForce-RTX-5060-WINDFORCE-OC-8GB-Videokaart",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 32 GB (2×16 GB)",
+              "estEur": 255,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+32+GB+%282%C3%9716+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-38522b6808bbaf91d3bc",
+              "name": "ASUS Prime B760-Plus D4",
+              "estEur": 120,
+              "shop": "Yorcom",
+              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair CX550 + Montech AIR 903 Base",
+              "estEur": 125,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+CX550+%2B+Montech+AIR+903+Base",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 39,
+              "eur": 539
+            },
+            {
+              "key": "cpu",
+              "pct": 14,
+              "eur": 190
+            },
+            {
+              "key": "memory_storage",
+              "pct": 29,
+              "eur": 410
+            },
+            {
+              "key": "platform",
+              "pct": 18,
+              "eur": 245
+            }
+          ]
+        },
+        {
+          "budget": 1900,
+          "label": "Великі сцени 3D",
+          "summary": "Відеопам’ять обсягом 16 ГБ вміщує складніші сцени Blender і важчі ефекти в 4K.",
+          "scores": {
+            "gaming1080": 89,
+            "gaming1440": 76,
+            "work": 91,
+            "quiet": 62
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:core-i7-14700",
+              "name": "Intel Core i7-14700 Boxed",
+              "estEur": 349,
+              "shop": "CAPS",
+              "url": "https://www.caps.nl/intel-core-i7-14700-boxed-id-915317.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": null,
+              "name": "ASUS Dual GeForce RTX 5060 Ti 16 GB OC",
+              "estEur": 820,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASUS+Dual+GeForce+RTX+5060+Ti+16+GB+OC",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 32 GB (2×16 GB)",
+              "estEur": 255,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+32+GB+%282%C3%9716+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:samsung-990-pro:1000gb",
+              "name": "Samsung 990 PRO 1 TB NVMe",
+              "estEur": 229,
+              "shop": "forComponents",
+              "url": "https://forcomponents.nl/products/samsung-990-pro-1tb-pcie-4-0-nvme-m-2-ssd?variant=52012673925384",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-38522b6808bbaf91d3bc",
+              "name": "ASUS Prime B760-Plus D4",
+              "estEur": 120,
+              "shop": "Yorcom",
+              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair RM850e + Montech AIR 903 Base + Thermalright Phantom Spirit 120 SE",
+              "estEur": 205,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+RM850e+%2B+Montech+AIR+903+Base+%2B+Thermalright+Phantom+Spirit+120+SE",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 41,
+              "eur": 820
+            },
+            {
+              "key": "cpu",
+              "pct": 18,
+              "eur": 349
+            },
+            {
+              "key": "memory_storage",
+              "pct": 25,
+              "eur": 484
+            },
+            {
+              "key": "platform",
+              "pct": 16,
+              "eur": 325
+            }
+          ]
+        },
+        {
+          "budget": 2450,
+          "label": "Рендеринг і монтаж 4K",
+          "summary": "Прискорює паралельний експорт та GPU-рендеринг сцен, що вміщуються у 12 ГБ відеопам’яті.",
+          "scores": {
+            "gaming1080": 94,
+            "gaming1440": 89,
+            "work": 96,
+            "quiet": 59
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:core-ultra-7-265k",
+              "name": "Intel Core Ultra 7 265K",
+              "estEur": 339,
+              "shop": "forComponents",
+              "url": "https://forcomponents.nl/products/intel-core-ultra-7-265k?variant=50319140716808",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": "gpu:rtx-5070-12g",
+              "name": "GeForce RTX 5070 12 GB",
+              "estEur": 1029,
+              "shop": "Informatique",
+              "url": "https://www.informatique.nl/261891/gigabyte-geforce-rtx-5070-gaming-oc.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "Patriot Viper Venom DDR5-6000 32 GB (2×16 GB) PVV532G600C36K",
+              "estEur": 530,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Patriot+Viper+Venom+DDR5-6000+32+GB+%282%C3%9716+GB%29+PVV532G600C36K",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-2e0cbd2ed47f597b0612",
+              "name": "Gigabyte B860 Gaming X WiFi6E",
+              "estEur": 185,
+              "shop": "forComponents",
+              "url": "https://forcomponents.nl/products/gigabyte-b860-gaming-x-wifi6e-socket-lga-1851-moederbord?variant=50649081151752",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair RM850e + Montech AIR 903 Base + Thermalright Phantom Spirit 120 SE",
+              "estEur": 205,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+RM850e+%2B+Montech+AIR+903+Base+%2B+Thermalright+Phantom+Spirit+120+SE",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 42,
+              "eur": 1029
+            },
+            {
+              "key": "cpu",
+              "pct": 14,
+              "eur": 339
+            },
+            {
+              "key": "memory_storage",
+              "pct": 28,
+              "eur": 685
+            },
+            {
+              "key": "platform",
+              "pct": 16,
+              "eur": 390
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "minBudget": 450,
+      "maxBudget": 1100,
+      "defaultBudget": 650,
+      "tiers": [
+        {
+          "budget": 450,
+          "label": "Документи й пошта",
+          "summary": "Підходить для браузера, документів і відеодзвінків.",
+          "scores": {
+            "gaming1080": 15,
+            "gaming1440": 7,
+            "work": 37,
+            "quiet": 84
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:core-i3-12100",
+              "name": "Intel Core i3-12100 Boxed",
+              "estEur": 105,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Intel+Core+i3-12100+Boxed",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "gpu",
+              "partKey": null,
+              "name": "Intel UHD Graphics 730 (у комплекті з CPU)",
+              "estEur": 0,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Intel+UHD+Graphics+730+%28%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%96+%D0%B7+CPU%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 16 GB (2×8 GB)",
+              "estEur": 125,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+16+GB+%282%C3%978+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:lexar-nm620:256gb",
+              "name": "Lexar NM620 256 GB NVMe",
+              "estEur": 72,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/lexar-nm620-256gb-m-2/21867188/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-e85058f6830a2fdc54f2",
+              "name": "MSI PRO H610M-E DDR4",
+              "estEur": 69,
+              "shop": "Alternate",
+              "url": "https://www.alternate.nl/MSI/PRO-H610M-E-DDR4-socket-1700-moederbord/html/product/100011901",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "be quiet! System Power 11 450 W + Aerocool CS-103",
+              "estEur": 90,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=be+quiet%21+System+Power+11+450+W+%2B+Aerocool+CS-103",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "cpu",
+              "pct": 23,
+              "eur": 105
+            },
+            {
+              "key": "memory_storage",
+              "pct": 43,
+              "eur": 197
+            },
+            {
+              "key": "platform",
+              "pct": 34,
+              "eur": 159
+            }
+          ]
+        },
+        {
+          "budget": 650,
+          "label": "Офіс щодня",
+          "summary": "Витримує браузер із багатьма вкладками, відеозустрічі та роботу з таблицями.",
+          "scores": {
+            "gaming1080": 17,
+            "gaming1440": 8,
+            "work": 48,
+            "quiet": 83
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:core-i5-12400",
+              "name": "Intel Core i5-12400 Boxed",
+              "estEur": 179,
+              "shop": "Informatique",
+              "url": "https://www.informatique.nl/215708/intel-core-i5-12400-boxed.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": null,
+              "name": "Intel UHD Graphics 730 (у комплекті з CPU)",
+              "estEur": 0,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Intel+UHD+Graphics+730+%28%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%96+%D0%B7+CPU%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 16 GB (2×8 GB)",
+              "estEur": 125,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+16+GB+%282%C3%978+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-e85058f6830a2fdc54f2",
+              "name": "MSI PRO H610M-E DDR4",
+              "estEur": 69,
+              "shop": "Alternate",
+              "url": "https://www.alternate.nl/MSI/PRO-H610M-E-DDR4-socket-1700-moederbord/html/product/100011901",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "be quiet! System Power 11 450 W + Aerocool CS-103",
+              "estEur": 90,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=be+quiet%21+System+Power+11+450+W+%2B+Aerocool+CS-103",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "cpu",
+              "pct": 29,
+              "eur": 179
+            },
+            {
+              "key": "memory_storage",
+              "pct": 45,
+              "eur": 280
+            },
+            {
+              "key": "platform",
+              "pct": 26,
+              "eur": 159
+            }
+          ]
+        },
+        {
+          "budget": 850,
+          "label": "Великі таблиці",
+          "summary": "Дає змогу одночасно працювати з великими таблицями, звітами й десятками вкладок.",
+          "scores": {
+            "gaming1080": 19,
+            "gaming1440": 9,
+            "work": 59,
+            "quiet": 86
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:core-i5-14400",
+              "name": "Intel Core i5-14400 Boxed",
+              "estEur": 190,
+              "shop": "CAPS",
+              "url": "https://www.caps.nl/intel-core-i5-14400-srn46-boxed-id-915318.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": null,
+              "name": "Intel UHD Graphics 730 (у комплекті з CPU)",
+              "estEur": 0,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Intel+UHD+Graphics+730+%28%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%96+%D0%B7+CPU%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 32 GB (2×16 GB)",
+              "estEur": 255,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+32+GB+%282%C3%9716+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-38522b6808bbaf91d3bc",
+              "name": "ASUS Prime B760-Plus D4",
+              "estEur": 120,
+              "shop": "Yorcom",
+              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair CX550 + Montech AIR 903 Base",
+              "estEur": 125,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+CX550+%2B+Montech+AIR+903+Base",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "cpu",
+              "pct": 22,
+              "eur": 190
+            },
+            {
+              "key": "memory_storage",
+              "pct": 49,
+              "eur": 410
+            },
+            {
+              "key": "platform",
+              "pct": 29,
+              "eur": 245
+            }
+          ]
+        },
+        {
+          "budget": 1050,
+          "label": "Аналітика й віртуальні машини",
+          "summary": "Поєднує 20-ядерний процесор і 32 ГБ пам’яті для підготовки звітів та локальних віртуальних машин.",
+          "scores": {
+            "gaming1080": 21,
+            "gaming1440": 10,
+            "work": 70,
+            "quiet": 81
+          },
+          "parts": [
+            {
+              "slot": "cpu",
+              "partKey": "cpu:core-i7-14700",
+              "name": "Intel Core i7-14700 Boxed",
+              "estEur": 349,
+              "shop": "CAPS",
+              "url": "https://www.caps.nl/intel-core-i7-14700-boxed-id-915317.html",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "gpu",
+              "partKey": null,
+              "name": "Intel UHD Graphics 770 (у комплекті з CPU)",
+              "estEur": 0,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Intel+UHD+Graphics+770+%28%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%96+%D0%B7+CPU%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "G.Skill Aegis DDR4-3200 32 GB (2×16 GB)",
+              "estEur": 255,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=G.Skill+Aegis+DDR4-3200+32+GB+%282%C3%9716+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "mobo",
+              "partKey": "mobo:retail-38522b6808bbaf91d3bc",
+              "name": "ASUS Prime B760-Plus D4",
+              "estEur": 120,
+              "shop": "Yorcom",
+              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "psu_case",
+              "partKey": null,
+              "name": "Corsair RM650e + Montech AIR 903 Base + Arctic Freezer 36",
+              "estEur": 165,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Corsair+RM650e+%2B+Montech+AIR+903+Base+%2B+Arctic+Freezer+36",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "cpu",
+              "pct": 34,
+              "eur": 349
+            },
+            {
+              "key": "memory_storage",
+              "pct": 39,
+              "eur": 410
+            },
+            {
+              "key": "platform",
+              "pct": 27,
+              "eur": 285
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mini",
+      "minBudget": 450,
+      "maxBudget": 1200,
+      "defaultBudget": 750,
+      "tiers": [
+        {
+          "budget": 450,
+          "label": "Міні для дому",
+          "summary": "Компактний ПК для браузера, документів і відтворення відео у 4K.",
+          "scores": {
+            "gaming1080": 12,
+            "gaming1440": 5,
+            "work": 28,
+            "quiet": 90
+          },
+          "parts": [
+            {
+              "slot": "system",
+              "partKey": null,
+              "name": "Beelink EQ14 N150 (16 GB / 500 GB)",
+              "estEur": 400,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Beelink+EQ14+N150+%2816+GB+%2F+500+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "cpu",
+              "partKey": null,
+              "name": "Intel N150 (у комплекті)",
+              "estEur": 0,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Intel+N150+%28%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%96%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "16 GB DDR4 SO-DIMM (у комплекті)",
+              "estEur": 0,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=16+GB+DDR4+SO-DIMM+%28%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%96%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": null,
+              "name": "500 GB NVMe SSD (у комплекті)",
+              "estEur": 0,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=500+GB+NVMe+SSD+%28%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%96%29",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "cpu",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "memory_storage",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "platform",
+              "pct": 100,
+              "eur": 400
+            }
+          ]
+        },
+        {
+          "budget": 650,
+          "label": "Компактний офіс",
+          "summary": "Працює з багатьма вкладками й офісними програмами та підходить для легких ігор.",
+          "scores": {
+            "gaming1080": 30,
+            "gaming1440": 14,
+            "work": 45,
+            "quiet": 80
+          },
+          "parts": [
+            {
+              "slot": "system",
+              "partKey": null,
+              "name": "ASRock DeskMini X300/2.5G + низькопрофільний кулер",
+              "estEur": 185,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASRock+DeskMini+X300%2F2.5G+%2B+%D0%BD%D0%B8%D0%B7%D1%8C%D0%BA%D0%BE%D0%BF%D1%80%D0%BE%D1%84%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9+%D0%BA%D1%83%D0%BB%D0%B5%D1%80",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "cpu",
+              "partKey": "cpu:ryzen-5-5500gt",
+              "name": "AMD Ryzen 5 5500GT Boxed",
+              "estEur": 175,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=AMD+Ryzen+5+5500GT+Boxed",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "Kingston Fury Impact DDR4-3200 SO-DIMM 16 GB (2×8 GB)",
+              "estEur": 140,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Kingston+Fury+Impact+DDR4-3200+SO-DIMM+16+GB+%282%C3%978+GB%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:kingston-nv3:1000gb",
+              "name": "Kingston NV3 1 TB NVMe",
+              "estEur": 155,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/kingston-nv3-1-tb/21643241/product",
+              "priceSource": "live_nl"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "cpu",
+              "pct": 27,
+              "eur": 175
+            },
+            {
+              "key": "memory_storage",
+              "pct": 45,
+              "eur": 295
+            },
+            {
+              "key": "platform",
+              "pct": 28,
+              "eur": 185
+            }
+          ]
+        },
+        {
+          "budget": 850,
+          "label": "Міні для багатозадачності",
+          "summary": "Вісім ядер допомагають у багатозадачності, а два мережеві порти дають змогу підключити дві мережі.",
+          "scores": {
+            "gaming1080": 27,
+            "gaming1440": 13,
+            "work": 54,
+            "quiet": 86
+          },
+          "parts": [
+            {
+              "slot": "system",
+              "partKey": "mini_pc:retail-fbd8ac7889f7fe6f34ea",
+              "name": "Acer Revo Box RB102-BARR DT.BQEEH.001 (16 GB / 512 GB)",
+              "estEur": 704,
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/acer-revo-box-rb102-barr-amd-ryzen-7-mini-pc/21967661/product",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "cpu",
+              "partKey": null,
+              "name": "AMD Ryzen 7 7730U (у комплекті)",
+              "estEur": 0,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=AMD+Ryzen+7+7730U+%28%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%96%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "16 GB DDR4 SO-DIMM (у комплекті)",
+              "estEur": 0,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=16+GB+DDR4+SO-DIMM+%28%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%96%29",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": null,
+              "name": "512 GB NVMe SSD (у комплекті)",
+              "estEur": 0,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=512+GB+NVMe+SSD+%28%D1%83+%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D1%96%29",
+              "priceSource": "market_ref"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "cpu",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "memory_storage",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "platform",
+              "pct": 100,
+              "eur": 704
+            }
+          ]
+        },
+        {
+          "budget": 1150,
+          "label": "Міні з Radeon 780M",
+          "summary": "Підходить для обробки фото, розробки та ігор у 1080p на низьких налаштуваннях.",
+          "scores": {
+            "gaming1080": 47,
+            "gaming1440": 24,
+            "work": 72,
+            "quiet": 76
+          },
+          "parts": [
+            {
+              "slot": "system",
+              "partKey": null,
+              "name": "ASRock DeskMini X600/USB4 + низькопрофільний кулер",
+              "estEur": 220,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASRock+DeskMini+X600%2FUSB4+%2B+%D0%BD%D0%B8%D0%B7%D1%8C%D0%BA%D0%BE%D0%BF%D1%80%D0%BE%D1%84%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9+%D0%BA%D1%83%D0%BB%D0%B5%D1%80",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "cpu",
+              "partKey": "cpu:ryzen-7-8700g",
+              "name": "AMD Ryzen 7 8700G",
+              "estEur": 279,
+              "shop": "Alternate",
+              "url": "https://www.alternate.nl/AMD/Ryzen-7-8700G-4-2-GHz-5-1-GHz-Turbo-Boost-socket-AM5-processor/html/product/100146908",
+              "priceSource": "live_nl"
+            },
+            {
+              "slot": "ram",
+              "partKey": null,
+              "name": "Crucial DDR5-5600 SO-DIMM 32 GB (2×16 GB) CT2K16G56C46S5",
+              "estEur": 590,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Crucial+DDR5-5600+SO-DIMM+32+GB+%282%C3%9716+GB%29+CT2K16G56C46S5",
+              "priceSource": "market_ref"
+            },
+            {
+              "slot": "ssd",
+              "partKey": "ssd:lexar-nm620:512gb",
+              "name": "Lexar NM620 512 GB NVMe",
+              "estEur": 89,
+              "shop": "Informatique",
+              "url": "https://www.informatique.nl/211178/lexar-nm620-ssd-512gb-m-2-nvme.html",
+              "priceSource": "live_nl"
+            }
+          ],
+          "allocation": [
+            {
+              "key": "gpu",
+              "pct": 0,
+              "eur": 0
+            },
+            {
+              "key": "cpu",
+              "pct": 24,
+              "eur": 279
+            },
+            {
+              "key": "memory_storage",
+              "pct": 57,
+              "eur": 679
+            },
+            {
+              "key": "platform",
+              "pct": 19,
+              "eur": 220
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

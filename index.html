@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universe — збірка, ремонт та викуп ПК і комплектуючих (Нідерланди)</title>
+  <meta name="description" content="Universe: збірка ПК, ремонт та апгрейд, викуп б/в комплектуючих у Нідерландах.">
+  <meta name="theme-color" content="#F4F5F7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;subset=cyrillic&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#builder" data-i18n="nav.builder">Підбір збірки</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top" aria-label="Universe">Universe</a>
+      <nav class="nav" data-i18n-attr="aria-label:nav.label" aria-label="Головна навігація">
+        <a href="#builder" data-i18n="nav.builder">Підбір збірки</a>
+        <a href="#services" data-i18n="nav.services">Послуги та викуп</a>
+        <a href="#contact" data-i18n="nav.contact">Контакти</a>
+      </nav>
+      <button class="lang-pill" type="button" id="lang-pill" data-i18n-attr="aria-label:nav.langLabel" aria-label="Мова сайту" disabled>
+        <span data-i18n="nav.langCurrent">UA</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap intro">
+      <h1 data-i18n="intro.line1">Збираємо, ремонтуємо та викуповуємо ПК і б/в комплектуючі.</h1>
+      <p class="intro-sub">
+        <span data-i18n="intro.line2">Швидко відповідаємо на email:</span>
+        <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>
+      </p>
+    </section>
+
+    <!-- Workbench -->
+    <section class="wrap bench" id="builder" aria-labelledby="builder-title">
+      <h2 id="builder-title" data-i18n="builder.title">Орієнтовний конфігуратор збірки</h2>
+
+      <div class="step">
+        <h3 class="step-title" data-i18n="builder.step1">1. Для чого потрібен ПК</h3>
+        <div class="type-tabs" id="type-tabs" role="radiogroup" data-i18n-attr="aria-label:builder.step1" aria-label="Для чого потрібен ПК"></div>
+      </div>
+
+      <div class="step">
+        <h3 class="step-title" data-i18n="builder.step2">2. Ваш бюджет</h3>
+        <div class="budget-row">
+          <div class="budget-readout" aria-live="polite">
+            <output id="budget-out" for="budget-range">€0</output>
+          </div>
+          <div class="budget-control">
+            <label class="sr-only" for="budget-range" data-i18n="builder.budgetLabel">Бюджет, EUR</label>
+            <input type="range" id="budget-range" min="500" max="3000" step="50" value="1200">
+            <div class="range-ends"><span id="range-min">€500</span><span id="range-max">€3 000</span></div>
+          </div>
+        </div>
+        <div class="presets" id="presets" role="group" data-i18n-attr="aria-label:builder.presetsLabel" aria-label="Швидкий вибір бюджету"></div>
+      </div>
+
+      <div class="step">
+        <h3 class="step-title" data-i18n="builder.step3">3. Куди піде бюджет і що ви отримаєте</h3>
+        <div class="diagrams">
+          <div class="panel alloc-panel">
+            <h4 class="panel-title" data-i18n="builder.allocationTitle">Розподіл бюджету</h4>
+            <div class="stack" id="stack" role="img" data-i18n-attr="aria-label:builder.allocationLabel" aria-label="Розподіл бюджету"></div>
+            <ul class="legend" id="legend"></ul>
+          </div>
+          <div class="panel donut-panel">
+            <div class="donut-wrap">
+              <svg class="donut" id="donut" viewBox="0 0 42 42" role="img" aria-label="Розподіл бюджету">
+                <circle class="donut-track" cx="21" cy="21" r="15.9155" fill="none"></circle>
+              </svg>
+              <div class="donut-center">
+                <strong id="donut-total">€0</strong>
+                <span data-i18n="builder.donutCaption">бюджет</span>
+              </div>
+            </div>
+          </div>
+          <div class="panel scores-panel">
+            <h4 class="panel-title" data-i18n="builder.scoresTitle">Що потягне ця збірка</h4>
+            <ul class="scores" id="scores"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <h3 class="step-title" data-i18n="builder.step4">4. Орієнтовна конфігурація</h3>
+        <p class="tier-line"><span data-i18n="builder.tierLabel">Орієнтир збірки на</span> <strong id="tier-budget">€0</strong></p>
+        <div class="table-scroll">
+          <table class="parts">
+            <caption class="sr-only" data-i18n="builder.table.caption">Орієнтовний список компонентів</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="builder.table.category">Категорія</th>
+                <th scope="col" data-i18n="builder.table.part">Рекомендований компонент</th>
+                <th scope="col" class="num" data-i18n="builder.table.price">Орієнтовна ціна NL</th>
+                <th scope="col" data-i18n="builder.table.store">Магазин</th>
+              </tr>
+            </thead>
+            <tbody id="parts-body"></tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="2" data-i18n="builder.table.total">Сума компонентів</th>
+                <td class="num" id="parts-total">€0</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="cta-row">
+          <button type="button" class="btn btn-primary" id="cta-quote" data-i18n="builder.cta">Отримати точну пропозицію</button>
+          <p class="note" data-i18n="builder.note">Орієнтовна конфігурація — точну специфікацію підберемо після перевірки цін і наявності в NL.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="wrap services" id="services" aria-labelledby="services-title">
+      <h2 id="services-title" data-i18n="services.title">Послуги та викуп</h2>
+      <p class="lead" data-i18n="services.lead">Три напрями роботи.</p>
+      <div class="grid3">
+        <article class="svc">
+          <h3 data-i18n="services.items.build.title">Збірка ПК на замовлення</h3>
+          <p data-i18n="services.items.build.text"></p>
+          <button type="button" class="btn" data-mode="build" data-i18n="services.items.build.button">Замовити збірку</button>
+        </article>
+        <article class="svc">
+          <h3 data-i18n="services.items.repair.title">Ремонт та апгрейд</h3>
+          <p data-i18n="services.items.repair.text"></p>
+          <button type="button" class="btn" data-mode="repair" data-i18n="services.items.repair.button">Записатися на ремонт</button>
+        </article>
+        <article class="svc">
+          <h3 data-i18n="services.items.buyback.title">Викуп б/в комплектуючих і ПК</h3>
+          <p data-i18n="services.items.buyback.text"></p>
+          <button type="button" class="btn" data-mode="buyback" data-i18n="services.items.buyback.button">Отримати оцінку</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-i18n="contact.title">Залишити запит</h2>
+      <div class="mode-tabs" id="mode-tabs" role="tablist" data-i18n-attr="aria-label:contact.tabsLabel" aria-label="Тип запиту">
+        <button type="button" role="tab" id="tab-build" data-mode="build" aria-controls="request-form" aria-selected="true" data-i18n="contact.modes.build">Замовити збірку</button>
+        <button type="button" role="tab" id="tab-repair" data-mode="repair" aria-controls="request-form" aria-selected="false" tabindex="-1" data-i18n="contact.modes.repair">Ремонт / апгрейд</button>
+        <button type="button" role="tab" id="tab-buyback" data-mode="buyback" aria-controls="request-form" aria-selected="false" tabindex="-1" data-i18n="contact.modes.buyback">Викуп б/в заліза</button>
+      </div>
+
+      <form class="form" id="request-form" role="tabpanel" aria-labelledby="tab-build" action="https://formsubmit.co/lebkoding2@gmail.com" method="POST">
+        <input type="hidden" name="_subject" id="f-subject" value="Universe: запит на збірку ПК">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="Режим" id="f-mode" value="build">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="field">
+          <label for="f-name" data-i18n="contact.fields.name">Ім'я</label>
+          <input id="f-name" name="Ім'я" type="text" required autocomplete="name" data-i18n-attr="placeholder:contact.fields.placeholders.name">
+        </div>
+        <div class="field">
+          <label for="f-email" data-i18n="contact.fields.email">Email для відповіді</label>
+          <input id="f-email" name="email" type="email" required autocomplete="email" data-i18n-attr="placeholder:contact.fields.placeholders.email">
+        </div>
+        <div class="field">
+          <label for="f-city" data-i18n="contact.fields.city">Місто в Нідерландах</label>
+          <input id="f-city" name="Місто" type="text" autocomplete="address-level2" data-i18n-attr="placeholder:contact.fields.placeholders.city">
+        </div>
+        <div class="field build-only">
+          <label for="f-type" data-i18n="contact.fields.pcType">Тип ПК</label>
+          <select id="f-type" name="Тип ПК"></select>
+        </div>
+        <div class="field build-only">
+          <label for="f-budget" data-i18n="contact.fields.budget">Бюджет, EUR</label>
+          <input id="f-budget" name="Бюджет EUR" type="number" min="0" step="50" inputmode="numeric">
+        </div>
+        <div class="field wide">
+          <label for="f-message" id="f-message-label" data-i18n="contact.fields.message.build">Побажання та конфігурація</label>
+          <textarea id="f-message" name="Повідомлення" rows="8" required data-i18n-attr="placeholder:contact.fields.placeholders.message"></textarea>
+        </div>
+
+        <div class="form-actions wide">
+          <button type="submit" class="btn btn-primary" data-i18n="contact.submit">Надіслати запит</button>
+          <a class="btn-link" id="mailto-link" href="mailto:lebkoding2@gmail.com" data-i18n="contact.mailto">Написати напряму на email</a>
+        </div>
+        <p class="note wide" data-i18n="contact.note"></p>
+        <p class="note wide" data-i18n="contact.noteHint"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="footer-id"><span data-i18n="footer.brand">Universe · Нідерланди</span> · <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a></p>
+      <ul class="footer-links">
+        <li><button type="button" class="link-btn" data-dialog="dlg-about" data-i18n="footer.links.about">Про Universe</button></li>
+        <li><button type="button" class="link-btn" data-dialog="dlg-affiliate" data-i18n="footer.links.affiliate">Партнерські посилання (Affiliate Disclaimer)</button></li>
+        <li><button type="button" class="link-btn" data-dialog="dlg-privacy" data-i18n="footer.links.privacy">Конфіденційність (AVG / GDPR)</button></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="dlg-about" class="dlg" aria-labelledby="dlg-about-title" data-legal="about">
+    <div class="dlg-head"><h2 id="dlg-about-title"></h2><button type="button" class="dlg-close" data-i18n-attr="aria-label:legal.close" aria-label="Закрити">×</button></div>
+    <div class="dlg-body"></div>
+  </dialog>
+  <dialog id="dlg-affiliate" class="dlg" aria-labelledby="dlg-affiliate-title" data-legal="affiliate">
+    <div class="dlg-head"><h2 id="dlg-affiliate-title"></h2><button type="button" class="dlg-close" data-i18n-attr="aria-label:legal.close" aria-label="Закрити">×</button></div>
+    <div class="dlg-body"></div>
+  </dialog>
+  <dialog id="dlg-privacy" class="dlg" aria-labelledby="dlg-privacy-title" data-legal="privacy">
+    <div class="dlg-head"><h2 id="dlg-privacy-title"></h2><button type="button" class="dlg-close" data-i18n-attr="aria-label:legal.close" aria-label="Закрити">×</button></div>
+    <div class="dlg-body"></div>
+  </dialog>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
