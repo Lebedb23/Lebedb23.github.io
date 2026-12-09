@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F3F2EE">
+  <title>Vraag een offerte aan | Universe PC</title>
+  <meta name="description" content="Vertel waarvoor je de pc gebruikt en wat je wilt uitgeven. Ik reageer zo snel mogelijk per e-mail met de beschikbaarheid, de exacte totaalprijs en een geschatte levertijd.">
+  <link rel="canonical" href="https://lebedb23.github.io/offerte/">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../editorial.css">
+  <script src="../offerte.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ga naar de inhoud</a>
+  <header class="site-header workshop-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="../" aria-label="Universe PC, naar de homepage">Universe<span class="mark" aria-hidden="true"></span></a>
+      <nav class="nav" aria-label="Hoofdnavigatie">
+        <a href="../#voorbeeldbuilds">Voorbeeldbuilds</a>
+        <a href="../gidsen/">Gidsen</a>
+        <a href="../proces/">Zo bouw ik</a>
+        <a href="../#builder">Configurator</a>
+        <a href="../over/">Over &amp; contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm workshop-cta" href="../offerte/" aria-current="page">Vraag een offerte aan</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <nav class="breadcrumbs" aria-label="Broodkruimelpad">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li aria-current="page">Vraag een offerte aan</li>
+      </ol>
+    </nav>
+    <article class="editorial">
+      <header class="editorial-head">
+        <h1>Vraag een offerte aan</h1>
+        <p class="article-intro">Vertel waarvoor je de pc gebruikt en wat je wilt uitgeven. Ik reageer zo snel mogelijk per e-mail met de beschikbaarheid, de exacte totaalprijs en een geschatte levertijd.</p>
+        <p class="updated">Bijgewerkt: <time datetime="2026-12-09">9 december 2026</time></p>
+      </header>
+<p>Vóór je bestelt bevestig ik in de persoonlijke offerte welke onderdelen beschikbaar zijn, hoe je de pc ontvangt, wat verzending eventueel kost en wat je in totaal betaalt.</p>
+      <p>Dit formulier maakt een e-mailconcept op je apparaat. Je rondt je aanvraag af door de e-mail zelf te versturen naar <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>. Lees hoe ik omga met je <a href="../over/#privacy">persoonsgegevens</a>.</p>
+      <noscript><p class="callout">Mail je naam, budget, gebruik en eventuele wensen rechtstreeks naar <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>.</p></noscript>
+      <form class="card pad form quote-form" id="quote-form" hidden>
+        <div class="field">
+          <label for="budget">Budget (€)</label>
+          <input id="budget" name="budget" type="number" inputmode="numeric" min="1" step="1" required>
+        </div>
+        <div class="field">
+          <label for="usage">Gebruik</label>
+          <select id="usage" name="usage" required>
+            <option value="">Kies het voornaamste gebruik</option>
+            <option value="gaming-1080p">Gaming 1080p</option>
+            <option value="gaming-1440p">Gaming 1440p</option>
+            <option value="werk-studie">Werk &amp; studie</option>
+            <option value="upgrade-reparatie">Upgrade &amp; reparatie</option>
+          </select>
+        </div>
+        <div class="field wide" id="build-field" hidden>
+          <label for="build">Voorbeeldbuild</label>
+          <input id="build" name="build" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="software">Games of programma’s</label>
+          <input id="software" name="software" type="text" maxlength="160" placeholder="Bijv. Valorant, Lightroom" required>
+        </div>
+        <div class="field">
+          <label for="monitor">Monitor of resolutie (optioneel)</label>
+          <input id="monitor" name="monitor" type="text" maxlength="100" placeholder="Bijv. 1440p, 144 Hz">
+        </div>
+        <div class="field wide">
+          <label for="preferences">Voorkeuren of opmerkingen (optioneel)</label>
+          <textarea id="preferences" name="preferences" rows="4" maxlength="600" placeholder="Bijv. een stille behuizing, ophalen op afspraak of onderdelen die je wilt hergebruiken"></textarea>
+        </div>
+        <div class="field">
+          <label for="name">Naam</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="email">E-mailadres</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="form-actions wide">
+          <button type="submit" class="btn workshop-cta">Maak e-mailconcept</button>
+        </div>
+      </form>
+      <section class="card pad quote-summary" id="quote-summary" aria-labelledby="summary-title" hidden>
+        <h2 id="summary-title" tabindex="-1">Je aanvraag staat klaar om te versturen</h2>
+        <p>Deze statische site maakt alleen een concept. Verstuur het in je e-mailprogramma of kopieer de aanvraag en plak die in een bericht aan <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>. Daarna reageer ik zo snel mogelijk met beschikbaarheid, de exacte totaalprijs en verwachte levertijd.</p>
+        <label for="summary-text">Tekst van je aanvraag</label>
+        <textarea id="summary-text" readonly rows="10"></textarea>
+        <div class="btn-row">
+          <button class="btn workshop-cta" id="copy-quote" type="button">Kopieer aanvraag</button>
+          <a class="btn" id="open-email" href="mailto:lebkoding2@gmail.com">Open e-mailconcept</a>
+        </div>
+        <p id="quote-status" role="status"></p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="footer-id">Universe PC · Nederland · <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a></p>
+      <nav class="footer-links" aria-label="Voetnavigatie">
+        <a href="../over/">Over &amp; contact</a>
+        <a href="../over/#affiliate">Affiliatebeleid</a>
+        <a href="../over/#privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

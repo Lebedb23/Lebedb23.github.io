@@ -1,0 +1,211 @@
+/* Shared workshop navigation and editorial pages */
+:root {
+  --ink: #171614;
+}
+
+.workshop-header {
+  border-bottom: 1px solid var(--line);
+}
+.workshop-header .header-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 20px;
+}
+.workshop-header .nav {
+  justify-content: center;
+  gap: clamp(12px, 2vw, 26px);
+}
+.workshop-header .nav a[aria-current="page"]::after {
+  background: var(--bronze);
+}
+.workshop-header .header-actions .btn-sm {
+  display: inline-flex;
+}
+.workshop-cta {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.workshop-cta:hover {
+  background: var(--bronze-ink);
+  border-color: var(--bronze-ink);
+}
+#voorbeeldbuilds {
+  scroll-margin-top: 125px;
+}
+.guide-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: clamp(20px, 4vw, 32px);
+  border-left: 4px solid var(--bronze);
+}
+.guide-preview p {
+  margin-top: 4px;
+}
+.breadcrumbs {
+  padding: 22px 0;
+  color: var(--ink-2);
+  font-size: .9rem;
+}
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 12px;
+  color: var(--bronze-ink);
+}
+.editorial {
+  width: 100%;
+  max-width: 74ch;
+  margin-inline: auto;
+  padding-bottom: 64px;
+  overflow-wrap: anywhere;
+}
+.editorial-head {
+  padding: 12px 0 24px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.editorial h1 {
+  font-size: clamp(2.15rem, 5vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+.editorial h2 {
+  margin-top: 36px;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.25;
+}
+.editorial h3 {
+  margin-top: 22px;
+  line-height: 1.3;
+}
+.editorial p,
+.editorial ul,
+.editorial .btn-row {
+  margin-top: 14px;
+}
+.editorial .article-intro {
+  font-size: 1.15rem;
+  color: var(--ink-2);
+}
+.editorial .updated {
+  color: var(--bronze-ink);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.editorial ul {
+  padding-left: 1.25em;
+  list-style: disc;
+}
+.editorial li + li {
+  margin-top: 5px;
+}
+.editorial a:not(.btn, .card) {
+  color: var(--bronze-ink);
+  text-underline-offset: .18em;
+}
+.editorial .callout {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: var(--bronze-soft);
+  border-left: 4px solid var(--bronze);
+  border-radius: 0 8px 8px 0;
+}
+.editorial .callout > :first-child {
+  margin-top: 0;
+}
+.table-scroll {
+  margin: 18px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .94rem;
+}
+.comparison-table {
+  min-width: 490px;
+}
+.spec-table caption {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+.spec-table :is(th, td) {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.spec-table thead, .spec-table tfoot {
+  background: var(--surface-2);
+}
+.spec-table .price {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.editorial-grid .card {
+  padding: 18px;
+}
+.editorial-grid h3 { margin-top: 0; }
+.editorial-grid p { margin-top: 8px; }
+.editorial .quote-form,
+.quote-summary {
+  margin-top: 24px;
+}
+.quote-summary textarea {
+  display: block;
+  width: 100%;
+  min-height: 13rem;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  resize: vertical;
+}
+.site-footer a {
+  text-underline-offset: .18em;
+}
+
+@media (max-width: 1120px) {
+  .workshop-header .header-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-top: 10px;
+    row-gap: 4px;
+  }
+  .workshop-header .nav {
+    grid-column: 1 / -1;
+    order: 3;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+  .workshop-header .nav a {
+    padding: 8px 2px;
+  }
+}
+@media (max-width: 510px) {
+  .workshop-header { position: static; }
+  .workshop-header .header-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  #voorbeeldbuilds { scroll-margin-top: 16px; }
+  .spec-table :is(th, td) { padding: 8px; }
+}

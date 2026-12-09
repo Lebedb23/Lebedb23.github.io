@@ -1,8 +1,8 @@
 {
   "updatedAt": "2026-12-09",
   "currency": "EUR",
-  "storesTracked": 13,
-  "liveMatchedParts": 56,
+  "storesTracked": 9,
+  "liveMatchedParts": 40,
   "profiles": [
     {
       "id": "gaming",
@@ -62,9 +62,9 @@
               "partKey": "mobo:retail-d28fea6e1a7a4a2045c3",
               "name": "ASRock B550M-HDV",
               "estEur": 75,
-              "shop": "Megekko",
-              "url": "https://www.megekko.nl/product/4286/287615/AMD-Socket-AM4-Moederborden/ASRock-B550M-HDV-moederbord",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASRock+B550M-HDV",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -123,9 +123,9 @@
               "slot": "gpu",
               "partKey": "gpu:rtx-4060-8g",
               "name": "GeForce RTX 4060 8 GB",
-              "estEur": 336,
+              "estEur": 331,
               "shop": "CAPS",
-              "url": "https://www.caps.nl/asus-dual-rtx4060-o8g-evo-white-nvidia-geforce-rtx-4060-8-gb-gddr6-id-990775.html",
+              "url": "https://www.caps.nl/msi-ventus-geforce-rtx-4060-2x-white-8g-oc-nvidia-8-gb-gddr6-id-906501.html",
               "priceSource": "live_nl"
             },
             {
@@ -151,9 +151,9 @@
               "partKey": "mobo:retail-d28fea6e1a7a4a2045c3",
               "name": "ASRock B550M-HDV",
               "estEur": 75,
-              "shop": "Megekko",
-              "url": "https://www.megekko.nl/product/4286/287615/AMD-Socket-AM4-Moederborden/ASRock-B550M-HDV-moederbord",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASRock+B550M-HDV",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -169,7 +169,7 @@
             {
               "key": "gpu",
               "pct": 35,
-              "eur": 336
+              "eur": 331
             },
             {
               "key": "cpu",
@@ -212,9 +212,9 @@
               "slot": "gpu",
               "partKey": "gpu:rtx-5060-8g",
               "name": "GeForce RTX 5060 8 GB",
-              "estEur": 539,
+              "estEur": 529,
               "shop": "Megekko",
-              "url": "https://www.megekko.nl/product/1963/297786/Nvidia-Videokaarten/Gigabyte-GeForce-RTX-5060-WINDFORCE-OC-8GB-Videokaart",
+              "url": "https://www.megekko.nl/product/1963/1171612/Nvidia-Videokaarten/ASUS-GeForce-RTX-5060-DUAL-RTX5060-O8G-A-Videokaart",
               "priceSource": "live_nl"
             },
             {
@@ -240,9 +240,9 @@
               "partKey": "mobo:retail-d28fea6e1a7a4a2045c3",
               "name": "ASRock B550M-HDV",
               "estEur": 75,
-              "shop": "Megekko",
-              "url": "https://www.megekko.nl/product/4286/287615/AMD-Socket-AM4-Moederborden/ASRock-B550M-HDV-moederbord",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASRock+B550M-HDV",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -257,8 +257,8 @@
           "allocation": [
             {
               "key": "gpu",
-              "pct": 42,
-              "eur": 539
+              "pct": 41,
+              "eur": 529
             },
             {
               "key": "cpu",
@@ -272,7 +272,7 @@
             },
             {
               "key": "platform",
-              "pct": 15,
+              "pct": 16,
               "eur": 200
             }
           ]
@@ -329,9 +329,9 @@
               "partKey": "mobo:retail-3e638b3ec464b2c5c1d6",
               "name": "ASRock B550M Pro4",
               "estEur": 105,
-              "shop": "Alternate",
-              "url": "https://www.alternate.nl/ASRock/B550M-PRO4-socket-AM4-moederbord/html/product/1648303",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASRock+B550M+Pro4",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -381,9 +381,9 @@
               "slot": "cpu",
               "partKey": "cpu:ryzen-5-9600x",
               "name": "AMD Ryzen 5 9600X",
-              "estEur": 193,
-              "shop": "forComponents",
-              "url": "https://forcomponents.nl/products/amd-ryzen-5-9600x?variant=50367202656520",
+              "estEur": 185,
+              "shop": "Yorcom",
+              "url": "https://www.yorcom.nl/artikel/amd-ryzen-5-9600x-processor/CPUA5R59600X/",
               "priceSource": "live_nl"
             },
             {
@@ -418,9 +418,9 @@
               "partKey": "mobo:retail-b83b3835560dc9a2fd21",
               "name": "ASRock B850M Pro RS",
               "estEur": 130,
-              "shop": "Megekko",
-              "url": "https://www.megekko.nl/product/8197/262437/AMD-Socket-AM5-Moederborden/ASRock-B850M-Pro-RS-moederbord",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASRock+B850M+Pro+RS",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -441,7 +441,7 @@
             {
               "key": "cpu",
               "pct": 10,
-              "eur": 193
+              "eur": 185
             },
             {
               "key": "memory_storage",
@@ -507,9 +507,9 @@
               "partKey": "mobo:retail-b83b3835560dc9a2fd21",
               "name": "ASRock B850M Pro RS",
               "estEur": 130,
-              "shop": "Megekko",
-              "url": "https://www.megekko.nl/product/8197/262437/AMD-Socket-AM5-Moederborden/ASRock-B850M-Pro-RS-moederbord",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASRock+B850M+Pro+RS",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -604,9 +604,9 @@
               "partKey": "mobo:retail-38522b6808bbaf91d3bc",
               "name": "ASUS Prime B760-Plus D4",
               "estEur": 120,
-              "shop": "Yorcom",
-              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASUS+Prime+B760-Plus+D4",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -665,9 +665,9 @@
               "slot": "gpu",
               "partKey": "gpu:rtx-4060-8g",
               "name": "GeForce RTX 4060 8 GB",
-              "estEur": 336,
+              "estEur": 331,
               "shop": "CAPS",
-              "url": "https://www.caps.nl/asus-dual-rtx4060-o8g-evo-white-nvidia-geforce-rtx-4060-8-gb-gddr6-id-990775.html",
+              "url": "https://www.caps.nl/msi-ventus-geforce-rtx-4060-2x-white-8g-oc-nvidia-8-gb-gddr6-id-906501.html",
               "priceSource": "live_nl"
             },
             {
@@ -693,9 +693,9 @@
               "partKey": "mobo:retail-38522b6808bbaf91d3bc",
               "name": "ASUS Prime B760-Plus D4",
               "estEur": 120,
-              "shop": "Yorcom",
-              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASUS+Prime+B760-Plus+D4",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -711,7 +711,7 @@
             {
               "key": "gpu",
               "pct": 28,
-              "eur": 336
+              "eur": 331
             },
             {
               "key": "cpu",
@@ -754,9 +754,9 @@
               "slot": "gpu",
               "partKey": "gpu:rtx-5060-8g",
               "name": "GeForce RTX 5060 8 GB",
-              "estEur": 539,
+              "estEur": 529,
               "shop": "Megekko",
-              "url": "https://www.megekko.nl/product/1963/297786/Nvidia-Videokaarten/Gigabyte-GeForce-RTX-5060-WINDFORCE-OC-8GB-Videokaart",
+              "url": "https://www.megekko.nl/product/1963/1171612/Nvidia-Videokaarten/ASUS-GeForce-RTX-5060-DUAL-RTX5060-O8G-A-Videokaart",
               "priceSource": "live_nl"
             },
             {
@@ -782,9 +782,9 @@
               "partKey": "mobo:retail-38522b6808bbaf91d3bc",
               "name": "ASUS Prime B760-Plus D4",
               "estEur": 120,
-              "shop": "Yorcom",
-              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASUS+Prime+B760-Plus+D4",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -799,8 +799,8 @@
           "allocation": [
             {
               "key": "gpu",
-              "pct": 39,
-              "eur": 539
+              "pct": 38,
+              "eur": 529
             },
             {
               "key": "cpu",
@@ -809,7 +809,7 @@
             },
             {
               "key": "memory_storage",
-              "pct": 29,
+              "pct": 30,
               "eur": 410
             },
             {
@@ -871,9 +871,9 @@
               "partKey": "mobo:retail-38522b6808bbaf91d3bc",
               "name": "ASUS Prime B760-Plus D4",
               "estEur": 120,
-              "shop": "Yorcom",
-              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASUS+Prime+B760-Plus+D4",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -924,17 +924,17 @@
               "partKey": "cpu:core-ultra-7-265k",
               "name": "Intel Core Ultra 7 265K",
               "estEur": 339,
-              "shop": "forComponents",
-              "url": "https://forcomponents.nl/products/intel-core-ultra-7-265k?variant=50319140716808",
+              "shop": "Paradigit",
+              "url": "https://www.paradigit.nl/intel-core-ultra-7-265k/80067637/product",
               "priceSource": "live_nl"
             },
             {
               "slot": "gpu",
               "partKey": "gpu:rtx-5070-12g",
               "name": "GeForce RTX 5070 12 GB",
-              "estEur": 1029,
-              "shop": "Informatique",
-              "url": "https://www.informatique.nl/261891/gigabyte-geforce-rtx-5070-gaming-oc.html",
+              "estEur": 949,
+              "shop": "Alternate",
+              "url": "https://www.alternate.nl/INNO3D/GeForce-RTX-5070-TWIN-X2-grafische-kaart/html/product/100119315",
               "priceSource": "live_nl"
             },
             {
@@ -960,9 +960,9 @@
               "partKey": "mobo:retail-2e0cbd2ed47f597b0612",
               "name": "Gigabyte B860 Gaming X WiFi6E",
               "estEur": 185,
-              "shop": "forComponents",
-              "url": "https://forcomponents.nl/products/gigabyte-b860-gaming-x-wifi6e-socket-lga-1851-moederbord?variant=50649081151752",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Gigabyte+B860+Gaming+X+WiFi6E",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -977,8 +977,8 @@
           "allocation": [
             {
               "key": "gpu",
-              "pct": 42,
-              "eur": 1029
+              "pct": 40,
+              "eur": 949
             },
             {
               "key": "cpu",
@@ -987,12 +987,12 @@
             },
             {
               "key": "memory_storage",
-              "pct": 28,
+              "pct": 29,
               "eur": 685
             },
             {
               "key": "platform",
-              "pct": 16,
+              "pct": 17,
               "eur": 390
             }
           ]
@@ -1020,10 +1020,10 @@
               "slot": "cpu",
               "partKey": "cpu:core-i3-12100",
               "name": "Intel Core i3-12100 Boxed",
-              "estEur": 105,
-              "shop": "Tweakers Pricewatch",
-              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Intel+Core+i3-12100+Boxed",
-              "priceSource": "market_ref"
+              "estEur": 139,
+              "shop": "Megekko",
+              "url": "https://www.megekko.nl/product/7956/310498/Socket-1700-Processoren/Intel-Core-i3-12100-processor",
+              "priceSource": "live_nl"
             },
             {
               "slot": "gpu",
@@ -1056,10 +1056,10 @@
               "slot": "mobo",
               "partKey": "mobo:retail-e85058f6830a2fdc54f2",
               "name": "MSI PRO H610M-E DDR4",
-              "estEur": 69,
-              "shop": "Alternate",
-              "url": "https://www.alternate.nl/MSI/PRO-H610M-E-DDR4-socket-1700-moederbord/html/product/100011901",
-              "priceSource": "live_nl"
+              "estEur": 70,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=MSI+PRO+H610M-E+DDR4",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -1079,18 +1079,18 @@
             },
             {
               "key": "cpu",
-              "pct": 23,
-              "eur": 105
+              "pct": 28,
+              "eur": 139
             },
             {
               "key": "memory_storage",
-              "pct": 43,
+              "pct": 40,
               "eur": 197
             },
             {
               "key": "platform",
-              "pct": 34,
-              "eur": 159
+              "pct": 32,
+              "eur": 160
             }
           ]
         },
@@ -1145,10 +1145,10 @@
               "slot": "mobo",
               "partKey": "mobo:retail-e85058f6830a2fdc54f2",
               "name": "MSI PRO H610M-E DDR4",
-              "estEur": 69,
-              "shop": "Alternate",
-              "url": "https://www.alternate.nl/MSI/PRO-H610M-E-DDR4-socket-1700-moederbord/html/product/100011901",
-              "priceSource": "live_nl"
+              "estEur": 70,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=MSI+PRO+H610M-E+DDR4",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -1179,7 +1179,7 @@
             {
               "key": "platform",
               "pct": 26,
-              "eur": 159
+              "eur": 160
             }
           ]
         },
@@ -1235,9 +1235,9 @@
               "partKey": "mobo:retail-38522b6808bbaf91d3bc",
               "name": "ASUS Prime B760-Plus D4",
               "estEur": 120,
-              "shop": "Yorcom",
-              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASUS+Prime+B760-Plus+D4",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -1324,9 +1324,9 @@
               "partKey": "mobo:retail-38522b6808bbaf91d3bc",
               "name": "ASUS Prime B760-Plus D4",
               "estEur": 120,
-              "shop": "Yorcom",
-              "url": "https://www.yorcom.nl/artikel/asus-prime-b760-plus-d4-moederbord/MOBOASPB7601/",
-              "priceSource": "live_nl"
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=ASUS+Prime+B760-Plus+D4",
+              "priceSource": "market_ref"
             },
             {
               "slot": "psu_case",
@@ -1526,10 +1526,10 @@
               "slot": "system",
               "partKey": "mini_pc:retail-fbd8ac7889f7fe6f34ea",
               "name": "Acer Revo Box RB102-BARR DT.BQEEH.001 (16 GB / 512 GB)",
-              "estEur": 704,
-              "shop": "Paradigit",
-              "url": "https://www.paradigit.nl/acer-revo-box-rb102-barr-amd-ryzen-7-mini-pc/21967661/product",
-              "priceSource": "live_nl"
+              "estEur": 780,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=Acer+Revo+Box+RB102-BARR+DT.BQEEH.001+%2816+GB+%2F+512+GB%29",
+              "priceSource": "market_ref"
             },
             {
               "slot": "cpu",
@@ -1578,7 +1578,7 @@
             {
               "key": "platform",
               "pct": 100,
-              "eur": 704
+              "eur": 780
             }
           ]
         },
@@ -1606,10 +1606,10 @@
               "slot": "cpu",
               "partKey": "cpu:ryzen-7-8700g",
               "name": "AMD Ryzen 7 8700G",
-              "estEur": 279,
-              "shop": "Alternate",
-              "url": "https://www.alternate.nl/AMD/Ryzen-7-8700G-4-2-GHz-5-1-GHz-Turbo-Boost-socket-AM5-processor/html/product/100146908",
-              "priceSource": "live_nl"
+              "estEur": 260,
+              "shop": "Tweakers Pricewatch",
+              "url": "https://tweakers.net/pricewatch/zoeken/?keyword=AMD+Ryzen+7+8700G",
+              "priceSource": "market_ref"
             },
             {
               "slot": "ram",
@@ -1638,12 +1638,12 @@
             },
             {
               "key": "cpu",
-              "pct": 24,
-              "eur": 279
+              "pct": 22,
+              "eur": 260
             },
             {
               "key": "memory_storage",
-              "pct": 57,
+              "pct": 59,
               "eur": 679
             },
             {

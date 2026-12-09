@@ -8,22 +8,25 @@
   <meta name="description" content="Universe: PC samenstellen op maat voor uw budget met actuele Nederlandse winkelprijzen, reparatie en upgrade, en inkoop van gebruikte hardware in Nederland.">
   <noscript><style>html.i18n-pending body { visibility: visible; }</style></noscript>
   <meta name="theme-color" content="#F3F2EE">
+  <link rel="canonical" href="https://lebedb23.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;subset=cyrillic&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="editorial.css">
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="nav.skip">Перейти до вмісту</a>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Ga naar de inhoud</a>
 
-  <header class="site-header" id="site-header">
+  <header class="site-header workshop-header" id="site-header">
     <div class="wrap header-row">
-      <a class="wordmark" href="#home" data-route="home" data-i18n-attr="aria-label:nav.homeLabel" aria-label="Universe — на головну">Universe<span class="mark" aria-hidden="true"></span></a>
-      <nav class="nav" id="nav" data-i18n-attr="aria-label:nav.label" aria-label="Головна навігація">
-        <a href="#home" data-route="home" data-i18n="nav.home">Головна</a>
-        <a href="#builder" data-route="builder" data-i18n="nav.builder">Підібрати ПК</a>
-        <a href="#services" data-route="services" data-i18n="nav.services">Послуги та скупка</a>
-        <a href="#contact" data-route="contact" data-i18n="nav.contact">Заявка</a>
+      <a class="wordmark" href="#home" data-route="home" data-i18n-attr="aria-label:nav.homeLabel" aria-label="Universe PC, naar de homepage">Universe<span class="mark" aria-hidden="true"></span></a>
+      <nav class="nav" id="nav" data-i18n-attr="aria-label:nav.label" aria-label="Hoofdnavigatie">
+        <a href="#voorbeeldbuilds" data-i18n="nav.examples">Voorbeeldbuilds</a>
+        <a href="./gidsen/" data-i18n="nav.guides">Gidsen</a>
+        <a href="./proces/" data-i18n="nav.process">Zo bouw ik</a>
+        <a href="#builder" data-route="builder" data-i18n="nav.builder">Configurator</a>
+        <a href="./over/" data-i18n="nav.about">Over &amp; contact</a>
       </nav>
       <div class="header-actions">
         <div class="lang-switch" id="lang-switch" role="group" data-i18n-attr="aria-label:nav.langLabel" aria-label="Taal van de site">
@@ -31,7 +34,7 @@
           <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
           <button type="button" data-lang="uk" lang="uk" title="Українська" aria-pressed="false">UA</button>
         </div>
-        <a class="btn btn-primary btn-sm" id="header-cta" href="#builder" data-i18n="nav.ctaBuilder">Підібрати ПК</a>
+        <a class="btn btn-sm workshop-cta" href="./offerte/" data-i18n="home.ctaQuote">Vraag een offerte aan</a>
       </div>
     </div>
   </header>
@@ -42,62 +45,69 @@
     <section class="view" id="view-home" data-view="home" aria-labelledby="home-title">
       <div class="wrap hero">
         <div class="hero-copy">
-          <h1 id="home-title" tabindex="-1" data-i18n="home.title">Збірка, ремонт і скупка б/в ПК у Нідерландах.</h1>
-          <p class="lead">
-            <span data-i18n="home.lead">Індивідуальний підбір під ваш бюджет за актуальними цінами NL-магазинів, акуратна збірка зі стрес-тестом і швидка оцінка б/в заліза по пошті</span>
-            <a class="inline-link" href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a>.
-          </p>
+          <h1 id="home-title" tabindex="-1" data-i18n="home.title">Een pc op maat voor jouw games, werk en budget.</h1>
+          <p class="lead" data-i18n="home.lead">Vertel me waarvoor je de pc gebruikt en wat je wilt uitgeven. Je krijgt een voorstel met de onderdelen, de totaalprijs en een geschatte levertijd. Na jouw akkoord bouw en test ik de pc.</p>
           <div class="btn-row">
-            <a class="btn btn-primary btn-lg" href="#builder" data-i18n="home.ctaBuilder">Підібрати ПК</a>
-            <button type="button" class="btn btn-lg" data-open-contact="buyback" data-i18n="home.ctaSell">Продати б/в деталі</button>
+            <a class="btn btn-lg workshop-cta" href="./offerte/" data-i18n="home.ctaQuote">Vraag een offerte aan</a>
+            <a class="btn btn-lg" href="#voorbeeldbuilds" data-i18n="home.ctaExamples">Bekijk voorbeeldbuilds</a>
           </div>
         </div>
         <figure class="hero-frame photo">
-          <img src="./assets/hero-workshop.jpg" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" alt="Мінімалістичний кастомний ПК на дубовому верстаті в майстерні Universe" data-i18n-attr="alt:home.heroAlt">
-          <figcaption class="photo-pill" data-i18n="home.heroCaption">Майстерня Universe · Нідерланди</figcaption>
+          <img src="./assets/hero-workshop.jpg" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" alt="Pc op een houten werkbank" data-i18n-attr="alt:home.heroAlt">
+          <figcaption class="photo-pill" data-i18n="home.heroCaption">Werkplaatsbeeld ter illustratie</figcaption>
         </figure>
       </div>
 
-      <div class="wrap section">
+      <section class="wrap section" id="voorbeeldbuilds" tabindex="-1" aria-labelledby="examples-title">
         <div class="section-head">
-          <h2 data-i18n="home.showcaseTitle">Приклади типових збірок</h2>
-          <p class="muted" data-i18n="home.showcaseLead"></p>
+          <h2 id="examples-title" data-i18n="home.showcaseTitle">Voorbeeldbuilds</h2>
+          <p class="muted" data-i18n="home.showcaseLead">Demonstratieconfiguraties met rekenprijzen inclusief assemblage en test.</p>
         </div>
         <div class="showcase">
-          <a class="card card-link show-card" href="#builder" data-preset-type="gaming" data-preset-budget="1200">
+          <a class="card card-link show-card" href="./builds/gaming-1080p/">
             <span class="photo"><img src="./assets/build-gaming.jpg" width="1200" height="900" loading="lazy" decoding="async" alt=""></span>
             <span class="show-body">
-              <span class="show-top"><strong class="show-title" data-i18n="home.showcase.gaming.title"></strong><span class="badge badge-bronze num" data-i18n="home.showcase.gaming.badge"></span></span>
-              <span class="show-text" data-i18n="home.showcase.gaming.text"></span>
-              <span class="show-go" data-i18n="home.showcaseOpen">Відкрити в підборі</span>
+              <span class="show-top"><strong class="show-title" data-i18n="home.showcase.gaming.title">Game-pc voor 1080p</strong><span class="badge badge-bronze num" data-i18n="home.showcase.gaming.badge">€ 1.050</span></span>
+              <span class="show-text" data-i18n="home.showcase.gaming.text">Voor esports en moderne games op een Full HD-scherm.</span>
+              <span class="show-go" data-i18n="home.showcaseOpen">Bekijk de onderdelen</span>
             </span>
           </a>
-          <a class="card card-link show-card" href="#builder" data-preset-type="workstation" data-preset-budget="1900">
+          <a class="card card-link show-card" href="./builds/gaming-1440p/">
             <span class="photo"><img src="./assets/service-repair.jpg" width="1200" height="900" loading="lazy" decoding="async" alt=""></span>
             <span class="show-body">
-              <span class="show-top"><strong class="show-title" data-i18n="home.showcase.workstation.title"></strong><span class="badge badge-bronze num" data-i18n="home.showcase.workstation.badge"></span></span>
-              <span class="show-text" data-i18n="home.showcase.workstation.text"></span>
-              <span class="show-go" data-i18n="home.showcaseOpen">Відкрити в підборі</span>
+              <span class="show-top"><strong class="show-title" data-i18n="home.showcase.workstation.title">Game-pc voor 1440p</strong><span class="badge badge-bronze num" data-i18n="home.showcase.workstation.badge">€ 1.550</span></span>
+              <span class="show-text" data-i18n="home.showcase.workstation.text">AM5-build met een krachtigere videokaart voor 2560 × 1440.</span>
+              <span class="show-go" data-i18n="home.showcaseOpen">Bekijk de onderdelen</span>
             </span>
           </a>
-          <a class="card card-link show-card" href="#builder" data-preset-type="mini" data-preset-budget="750">
+          <a class="card card-link show-card" href="./builds/werk-studie/">
             <span class="photo"><img src="./assets/service-buyback.jpg" width="1200" height="900" loading="lazy" decoding="async" alt=""></span>
             <span class="show-body">
-              <span class="show-top"><strong class="show-title" data-i18n="home.showcase.mini.title"></strong><span class="badge badge-bronze num" data-i18n="home.showcase.mini.badge"></span></span>
-              <span class="show-text" data-i18n="home.showcase.mini.text"></span>
-              <span class="show-go" data-i18n="home.showcaseOpen">Відкрити в підборі</span>
+              <span class="show-top"><strong class="show-title" data-i18n="home.showcase.mini.title">Stille pc voor werk en studie</strong><span class="badge badge-bronze num" data-i18n="home.showcase.mini.badge">€ 850</span></span>
+              <span class="show-text" data-i18n="home.showcase.mini.text">Compacte pc voor programmeren, thuiskantoor en lichte montage.</span>
+              <span class="show-go" data-i18n="home.showcaseOpen">Bekijk de onderdelen</span>
             </span>
           </a>
         </div>
+      </section>
+
+      <div class="wrap section">
+        <section class="card guide-preview" aria-labelledby="guide-preview-title">
+          <div>
+            <h2 id="guide-preview-title" data-i18n="home.guidesTitle">Koopgidsen &amp; advies</h2>
+            <p class="muted" data-i18n="home.guidesLead">Vergelijk videokaarten, lees wat een offerte omvat en bepaal of een upgrade genoeg is.</p>
+          </div>
+          <a class="btn" href="./gidsen/" data-i18n="home.guidesLink">Bekijk de gidsen</a>
+        </section>
       </div>
 
       <div class="wrap section">
-        <h2 data-i18n="home.processTitle">Як ми працюємо</h2>
+        <h2 data-i18n="home.processTitle">Van aanvraag tot oplevering</h2>
         <ol class="timeline">
-          <li><span class="step-num num">01</span><strong data-i18n="home.steps.s1.title">Запит по пошті</strong><span data-i18n="home.steps.s1.text"></span></li>
-          <li><span class="step-num num">02</span><strong data-i18n="home.steps.s2.title">Підбір і кошторис</strong><span data-i18n="home.steps.s2.text"></span></li>
-          <li><span class="step-num num">03</span><strong data-i18n="home.steps.s3.title">Збірка і стрес-тест</strong><span data-i18n="home.steps.s3.text"></span></li>
-          <li><span class="step-num num">04</span><strong data-i18n="home.steps.s4.title">Видача</strong><span data-i18n="home.steps.s4.text"></span></li>
+          <li><span class="step-num num">01</span><strong data-i18n="home.steps.s1.title">Aanvraag per e-mail</strong><span data-i18n="home.steps.s1.text">Je beschrijft je wensen en budget.</span></li>
+          <li><span class="step-num num">02</span><strong data-i18n="home.steps.s2.title">Advies en offerte</strong><span data-i18n="home.steps.s2.text">Ik controleer onderdelen, voorraad en prijzen.</span></li>
+          <li><span class="step-num num">03</span><strong data-i18n="home.steps.s3.title">Assemblage en test</strong><span data-i18n="home.steps.s3.text">Ik bouw de pc, stel hem in en test hem onder belasting.</span></li>
+          <li><span class="step-num num">04</span><strong data-i18n="home.steps.s4.title">Oplevering</strong><span data-i18n="home.steps.s4.text">We spreken ophalen of bezorging af.</span></li>
         </ol>
       </div>
     </section>
@@ -322,11 +332,12 @@
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <p class="footer-id"><span data-i18n="footer.label">Universe · ПК-майстерня (Нідерланди)</span> · <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a></p>
+      <p class="footer-id"><span data-i18n="footer.label">Universe PC · Nederland</span> · <a href="mailto:lebkoding2@gmail.com">lebkoding2@gmail.com</a></p>
       <ul class="footer-links">
-        <li><button type="button" class="link-btn" data-dialog="dlg-about" data-i18n="footer.links.about">Про Universe</button></li>
-        <li><button type="button" class="link-btn" data-dialog="dlg-affiliate" data-i18n="footer.links.affiliate">Партнерські посилання (Affiliate Disclaimer)</button></li>
-        <li><button type="button" class="link-btn" data-dialog="dlg-privacy" data-i18n="footer.links.privacy">Конфіденційність (AVG / GDPR)</button></li>
+        <li><a href="#services" data-route="services" data-i18n="nav.services">Diensten &amp; inkoop</a></li>
+        <li><a href="./over/" data-i18n="footer.links.about">Over Universe</a></li>
+        <li><a href="./over/#affiliate" data-i18n="footer.links.affiliate">Affiliatebeleid</a></li>
+        <li><a href="./over/#privacy" data-i18n="footer.links.privacy">Privacy</a></li>
       </ul>
     </div>
   </footer>

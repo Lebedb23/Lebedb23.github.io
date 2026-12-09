@@ -247,17 +247,6 @@
     return VIEWS.indexOf(h) >= 0 ? h : null;
   }
 
-  function updateHeaderCta() {
-    var cta = $("#header-cta");
-    if (current === "builder") {
-      cta.textContent = t("nav.ctaContact");
-      cta.setAttribute("href", "#contact");
-    } else {
-      cta.textContent = t("nav.ctaBuilder");
-      cta.setAttribute("href", "#builder");
-    }
-  }
-
   function show(view, focus) {
     VIEWS.forEach(function (v) {
       var s = $("#view-" + v);
@@ -276,7 +265,6 @@
       else a.removeAttribute("aria-current");
     });
     current = view;
-    updateHeaderCta();
     window.scrollTo(0, 0);
     if (view === "builder") renderBuilder(true);
     if (focus) {
@@ -291,24 +279,30 @@
   }
 
   function initRouter() {
+    function showExamples() {
+      if (current !== "home") show("home", false);
+      var examples = $("#voorbeeldbuilds");
+      examples.focus({ preventScroll: true });
+      examples.scrollIntoView();
+    }
+
     window.addEventListener("hashchange", function () {
+      if (location.hash === "#voorbeeldbuilds") {
+        showExamples();
+        return;
+      }
+      if (location.hash === "#main") return;
       var v = viewFromHash() || "home";
       if (v !== current) show(v, true);
     });
     show(viewFromHash() || "home", false);
+    if (location.hash === "#voorbeeldbuilds") showExamples();
 
     var header = $("#site-header");
     function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 4); }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    // home showcase cards open the builder with a preset
-    $$("[data-preset-type]").forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        openBuilder(a.dataset.presetType, Number(a.dataset.presetBudget));
-      });
-    });
     // buttons that open the contact view on a specific tab
     $$("[data-open-contact]").forEach(function (b) {
       b.addEventListener("click", function () { openContact(b.dataset.openContact); });
@@ -319,10 +313,6 @@
     });
   }
 
-  function openBuilder(type, budget) {
-    setType(type, budget);
-    go("builder");
-  }
   function openContact(mode) {
     setMode(mode);
     go("contact");
@@ -747,7 +737,6 @@
     relabelDynamic();
     setMode(mode);          // subject, message label, mailto
     setType(state.type);    // presets, range labels, tier text, table, diagrams, form sync
-    updateHeaderCta();
   }
 
   /* ---------- init ---------- */

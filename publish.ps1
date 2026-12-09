@@ -16,5 +16,5 @@ if ($dirty) {
 Write-Host "Pushing to GitHub..." -ForegroundColor Cyan
 & $git push -u origin main
 if ($LASTEXITCODE -eq 0) {
-    Write-Host "`nDone! Site URL: https://lebedb23.github.io/universe-pc/" -ForegroundColor Green
+    Write-Host "`nDone! Site URL: https://lebedb23.github.io/" -ForegroundColor Green
 }
