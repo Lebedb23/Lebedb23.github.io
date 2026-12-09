@@ -95,10 +95,19 @@ h1:focus, main:focus { outline: none; }
 .nav a[aria-current="page"] { color: var(--ink); }
 .nav a[aria-current="page"]::after { transform: scaleX(1); }
 .header-actions { justify-self: end; display: flex; align-items: center; gap: 12px; }
-.lang-pill {
-  border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2);
-  border-radius: 999px; padding: 4px 12px; font-size: 0.8125rem; font-weight: 600; cursor: default;
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface);
 }
+.lang-switch button {
+  min-width: 36px; min-height: 28px; padding: 3px 9px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--ink-2); font: inherit; font-size: 0.8125rem; font-weight: 600;
+  letter-spacing: 0.02em; cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.lang-switch button:hover { color: var(--ink); background: var(--surface-2); }
+.lang-switch button[aria-pressed="true"] { background: var(--accent); color: #fff; cursor: default; }
+.lang-switch button:focus-visible { outline-offset: 1px; }
+html.i18n-pending body { visibility: hidden; }
 
 /* ---------- buttons, badges ---------- */
 .btn {
@@ -404,8 +413,9 @@ input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--a
   .parts tfoot td:last-child { display: none; }
 }
 @media (max-width: 420px) {
-  .lang-pill { display: none; }
-  .btn-sm { padding: 6px 12px; }
+  .lang-switch button { min-width: 30px; padding: 3px 6px; }
+  .btn-sm { padding: 6px 10px; }
+  .header-actions { gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

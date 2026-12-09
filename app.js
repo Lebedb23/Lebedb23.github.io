@@ -3,8 +3,26 @@
   "use strict";
 
   var I18N = window.UNIVERSE_I18N || {};
-  var LANG = "uk";
-  var dict = I18N[LANG] || I18N.uk || {};
+  var LANGS = ["nl", "en", "uk"];
+  var DEFAULT_LANG = "nl";
+  var STORE_KEY = "universe_lang";
+
+  function normLang(v) {
+    v = String(v || "").toLowerCase().slice(0, 2);
+    if (v === "ua") v = "uk";
+    return LANGS.indexOf(v) >= 0 && I18N[v] ? v : null;
+  }
+  // priority: ?lang= query  >  localStorage  >  default (nl)
+  function pickLang() {
+    var q = null, saved = null;
+    try { q = normLang(new URLSearchParams(location.search).get("lang")); } catch (e) { /* old browser */ }
+    if (q) return q;
+    try { saved = normLang(localStorage.getItem(STORE_KEY)); } catch (e) { /* storage blocked */ }
+    return saved || DEFAULT_LANG;
+  }
+
+  var LANG = pickLang();
+  var dict = I18N[LANG] || I18N[DEFAULT_LANG] || {};
 
   var EMAIL = "lebkoding2@gmail.com";
   var VIEWS = ["home", "builder", "services", "contact"];
@@ -40,7 +58,8 @@
     return n;
   }
   function eur(n) {
-    return "€" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    var sep = t("meta.thousands");
+    return "€" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, sep === "meta.thousands" ? " " : sep);
   }
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
   function num(v) { v = Number(v); return isFinite(v) ? v : 0; }
@@ -48,7 +67,28 @@
   function search(q) { return "https://tweakers.net/pricewatch/zoeken/?keyword=" + encodeURIComponent(q); }
   function fmtDate(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
-    return m ? m[3] + "." + m[2] + "." + m[1] : String(s || "");
+    var sep = t("meta.dateSep");
+    if (sep === "meta.dateSep") sep = ".";
+    return m ? m[3] + sep + m[2] + sep + m[1] : String(s || "");
+  }
+
+  /* The dataset still carries Ukrainian fragments inside some part names
+     ("(у комплекті)", "низькопрофільний кулер"). Localise them for display and
+     strip them from store search queries so no Ukrainian leaks into nl / en. */
+  function localName(name) {
+    return String(name)
+      .replace(/\(у комплекті з CPU\)/g, "(" + t("builder.table.bundledCpu") + ")")
+      .replace(/\(у комплекті\)/g, "(" + t("builder.table.bundled") + ")")
+      .replace(/низькопрофільний кулер/g, t("builder.table.lowProfileCooler"));
+  }
+  function searchName(name) {
+    return String(name)
+      .replace(/\s*\(у комплекті( з CPU)?\)/g, "")
+      .replace(/\s*\+\s*низькопрофільний кулер/g, "");
+  }
+  function tierText(tr) {
+    var c = dict.tierCopy && dict.tierCopy[tr.key];
+    return { label: (c && c.label) || tr.label, summary: (c && c.summary) || tr.summary };
   }
   function reflow(node) { return node.getBoundingClientRect(); }
 
@@ -159,10 +199,10 @@
       price: num(p.estEur),
       live: p.priceSource === "live_nl",
       shop: p.shop ? String(p.shop) : "",
-      url: safeUrl(p.url) || search(name)
+      url: /tweakers\.net\/pricewatch\/zoeken/.test(String(p.url || "")) ? search(searchName(name)) : (safeUrl(p.url) || search(searchName(name)))
     };
   }
-  function normTier(tr) {
+  function normTier(tr, pid) {
     if (!tr || !Array.isArray(tr.parts) || !tr.parts.length) return null;
     var parts = tr.parts.map(normPart);
     var sum = parts.reduce(function (a, p) { return a + p.price; }, 0);
@@ -173,14 +213,14 @@
     var alloc = {};
     var rawAlloc = Array.isArray(tr.allocation) ? tr.allocation : deriveAllocation(tr.parts.map(function (p) { return { slot: p.slot, estEur: num(p.estEur) }; }));
     rawAlloc.forEach(function (a) { if (a && a.key) alloc[a.key] = { pct: clamp(num(a.pct), 0, 100), eur: num(a.eur) }; });
-    return { budget: budget, label: String(tr.label || ""), summary: String(tr.summary || ""), scores: scores, parts: parts, total: sum, alloc: alloc };
+    return { key: pid + ":" + budget, budget: budget, label: String(tr.label || ""), summary: String(tr.summary || ""), scores: scores, parts: parts, total: sum, alloc: alloc };
   }
   function normalize(json) {
     var list = json && Array.isArray(json.profiles) ? json.profiles : [];
     var db = {};
     list.forEach(function (p) {
       if (!p || TYPES.indexOf(p.id) < 0 || !Array.isArray(p.tiers)) return;
-      var tiers = p.tiers.map(normTier).filter(Boolean).sort(function (a, b) { return a.budget - b.budget; });
+      var tiers = p.tiers.map(function (x) { return normTier(x, p.id); }).filter(Boolean).sort(function (a, b) { return a.budget - b.budget; });
       if (!tiers.length) return;
       var min = num(p.minBudget) || tiers[0].budget;
       var max = num(p.maxBudget) || tiers[tiers.length - 1].budget;
@@ -327,9 +367,10 @@
       var li = el("li", "b-" + k);
       var pct = el("span", "pct", "0%");
       var amount = el("span", "eur", eur(0));
-      [el("span", "sw"), el("span", null, t("builder.buckets." + k)), pct, amount].forEach(function (n) { li.appendChild(n); });
+      var bucketLabel = el("span", null, t("builder.buckets." + k));
+      [el("span", "sw"), bucketLabel, pct, amount].forEach(function (n) { li.appendChild(n); });
       legend.appendChild(li);
-      segs[k] = { bar: bar, circle: c, pct: pct, eur: amount };
+      segs[k] = { bar: bar, circle: c, pct: pct, eur: amount, label: bucketLabel };
     });
 
     var list = $("#caps");
@@ -337,7 +378,8 @@
       var li = el("li");
       var head = el("div", "cap-head");
       var val = el("b", "num", "0%");
-      head.appendChild(el("span", null, t("builder.caps." + k)));
+      var capLabel = el("span", null, t("builder.caps." + k));
+      head.appendChild(capLabel);
       head.appendChild(val);
       var m = el("div", "meter");
       m.setAttribute("role", "presentation");
@@ -345,7 +387,7 @@
       m.appendChild(fill);
       li.appendChild(head); li.appendChild(m);
       list.appendChild(li);
-      capEls[k] = { val: val, fill: fill };
+      capEls[k] = { val: val, fill: fill, label: capLabel };
     });
   }
 
@@ -402,9 +444,10 @@
   }
 
   function renderTier(tr) {
-    $("#tier-label").textContent = tr.label;
+    var copy = tierText(tr);
+    $("#tier-label").textContent = copy.label;
     $("#tier-budget").textContent = t("builder.tierBudget", { budget: eur(tr.budget) });
-    $("#tier-summary").textContent = tr.summary;
+    $("#tier-summary").textContent = copy.summary;
 
     var priced = tr.parts.filter(function (p) { return p.price > 0; });
     var live = priced.filter(function (p) { return p.live; }).length;
@@ -422,7 +465,7 @@
       var th = el("th", null, t("builder.table.slots." + (dict.builder.table.slots[p.slot] ? p.slot : "other")));
       th.setAttribute("scope", "row");
       row.appendChild(th);
-      row.appendChild(el("td", null, p.name));
+      row.appendChild(el("td", null, localName(p.name)));
 
       var priceTd = el("td", "num");
       var box = el("div", "price-cell");
@@ -506,11 +549,13 @@
 
   function fillTypeSelect() {
     var sel = $("#f-type");
+    var keep = sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].dataset.type : null;
     sel.textContent = "";
     TYPES.forEach(function (k) {
       var o = el("option", null, t("builder.types." + k + ".name"));
       o.value = t("builder.types." + k + ".name");
       o.dataset.type = k;
+      if (k === keep) o.selected = true;
       sel.appendChild(o);
     });
   }
@@ -594,10 +639,10 @@
     var lines = [t("builder.prefillHead"),
       t("builder.prefillType") + ": " + t("builder.types." + state.type + ".name"),
       t("builder.prefillBudget") + ": " + eur(state.budget),
-      "", t("builder.prefillParts") + " (" + tr.label + "):"];
+      "", t("builder.prefillParts") + " (" + tierText(tr).label + "):"];
     tr.parts.forEach(function (p) {
       var slot = t("builder.table.slots." + (dict.builder.table.slots[p.slot] ? p.slot : "other"));
-      lines.push("- " + slot + ": " + p.name + (p.price ? " (~" + eur(p.price) + ")" : ""));
+      lines.push("- " + slot + ": " + localName(p.name) +(p.price ? " (~" + eur(p.price) + ")" : ""));
     });
     lines.push("", t("builder.prefillTotal") + ": " + eur(tr.total));
     $("#f-message").value = lines.join("\n");
@@ -620,12 +665,18 @@
   }
 
   /* ---------- legal dialogs ---------- */
-  function initDialogs() {
+  function renderDialogs() {
     $$("dialog.dlg").forEach(function (d) {
       var key = d.dataset.legal;
       $("h2", d).textContent = t("legal." + key + ".title");
       var body = $(".dlg-body", d);
+      body.textContent = "";
       (t("legal." + key + ".body") || []).forEach(function (para) { body.appendChild(el("p", null, para)); });
+    });
+  }
+  function initDialogs() {
+    renderDialogs();
+    $$("dialog.dlg").forEach(function (d) {
       $(".dlg-close", d).addEventListener("click", function () { d.close(); });
       d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
     });
@@ -659,6 +710,46 @@
       .catch(function () { /* keep inline fallback */ });
   }
 
+  /* ---------- live language switcher ---------- */
+  function markLangButtons() {
+    $$("#lang-switch [data-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === LANG));
+    });
+  }
+
+  function relabelDynamic() {
+    $$(".type-card").forEach(function (c) {
+      var k = c.dataset.type;
+      c.firstChild.textContent = t("builder.types." + k + ".name");
+      c.lastChild.textContent = t("builder.types." + k + ".hint");
+    });
+    BUCKETS.forEach(function (k) { segs[k].label.textContent = t("builder.buckets." + k); });
+    SCORE_KEYS.forEach(function (k) { capEls[k].label.textContent = t("builder.caps." + k); });
+    fillTypeSelect();
+    renderDialogs();
+  }
+
+  function setLang(next) {
+    next = normLang(next);
+    if (!next) return;
+    var changed = next !== LANG;
+    LANG = next;
+    dict = I18N[LANG];
+    try { localStorage.setItem(STORE_KEY, LANG); } catch (e) { /* storage blocked */ }
+    // keep an explicit ?lang= in the address bar in sync so a reload does not undo the choice
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has("lang")) { u.searchParams.set("lang", LANG); history.replaceState(null, "", u.toString()); }
+    } catch (e) { /* ignore */ }
+    markLangButtons();
+    if (!changed) return;
+    applyI18n();
+    relabelDynamic();
+    setMode(mode);          // subject, message label, mailto
+    setType(state.type);    // presets, range labels, tier text, table, diagrams, form sync
+    updateHeaderCta();
+  }
+
   /* ---------- init ---------- */
   function init() {
     applyI18n();
@@ -667,6 +758,11 @@
     initDialogs();
     initForm();
     initImages();
+    markLangButtons();
+    $$("#lang-switch [data-lang]").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.dataset.lang); });
+    });
+    document.documentElement.classList.remove("i18n-pending");
     rangeEl.addEventListener("input", function () { state.budget = Number(rangeEl.value); update(); });
     state.budget = DB.gaming.def;
     setType("gaming");
