@@ -120,7 +120,7 @@ html.i18n-pending body { visibility: hidden; }
 .btn:hover { border-color: var(--ink); }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-.btn-sm { min-height: 38px; padding: 6px 16px; font-size: 0.875rem; }
+.btn-sm { min-height: 38px; padding: 6px 16px; font-size: 0.875rem; white-space: nowrap; }
 .btn-lg { min-height: 50px; padding: 12px 26px; font-size: 1rem; }
 .btn-block { width: 100%; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -378,6 +378,10 @@ input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--a
 @media (max-width: 960px) {
   .bench, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .type-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1040px) {
+  .nav { gap: 18px; }
+  .header-actions .btn-sm { display: none; }
 }
 @media (max-width: 800px) {
   .header-row { grid-template-columns: 1fr auto; row-gap: 0; }
