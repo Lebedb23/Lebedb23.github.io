@@ -266,3 +266,25 @@
   #voorbeeldbuilds { scroll-margin-top: 16px; }
   .spec-table :is(th, td) { padding: 8px; }
 }
+
+.guide-photo {
+  margin: 0 0 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.guide-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.guide-photo figcaption {
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: #e4e2dc;
+  background: var(--ink);
+}
