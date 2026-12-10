@@ -121,7 +121,7 @@
     translatePageChrome(UI[lang]);
 
     document.querySelectorAll("[data-lang-block]").forEach((block) => {
-      block.hidden = block.getAttribute("data-lang-block") !== lang;
+      block.hidden = normLang(block.dataset.langBlock) !== lang;
     });
 
     // Keep fragment URLs stable while giving only the visible heading its public ID.

@@ -14,7 +14,7 @@ GUIDES = (
     "beste-nvme-ssd-2tb",
     "ddr5-en-voeding-kiezen",
 )
-LANGUAGES = {"nl", "en", "ua"}
+LANGUAGES = {"nl", "en", "uk"}
 VOID_TAGS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
     "link", "meta", "param", "source", "track", "wbr",
