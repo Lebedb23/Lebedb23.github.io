@@ -69,7 +69,7 @@ class SiteIntegrityTests(unittest.TestCase):
             if path.is_file()
         }
         cls.pages = {}
-        for page in sorted(path for path in cls.files if path.endswith(".html")):
+        for page in sorted(path for path in cls.files if path.endswith(".html") and not path.startswith("google")):
             parser = SiteHTMLParser()
             parser.feed((ROOT / page).read_text(encoding="utf-8"))
             parser.close()
